@@ -17,6 +17,7 @@ The public website for **DevLaunch**, a Windows-first IT and engineering career 
 
 | Environment | URL |
 | --- | --- |
+| GitHub repository | <https://github.com/Abdul-Mohiz07/devlaunch-website> (created; first push pending credentials) |
 | Production (published) | <https://devlaunch-s54rp1.freebuff.site> |
 | Preview | <https://devlaunch-s54rp1-preview.freebuff.site> |
 
@@ -180,16 +181,20 @@ Set `GITHUB_RELEASE_REPO=OWNER/devlaunch-releases` (and `GITHUB_RELEASE_CHANNEL=
 
 ### First push to GitHub
 
-This project is prepared as a standalone Git repository. If GitHub access is not yet connected, run:
+The empty public repository <https://github.com/Abdul-Mohiz07/devlaunch-website> already exists and is set as `origin` in this folder. It only needs an authenticated push:
 
 ```sh
-# 1. Create an empty public repository named devlaunch-website on GitHub (no README, no .gitignore).
-# 2. From this folder:
-git remote add origin https://github.com/<OWNER>/devlaunch-website.git
+# With an authenticated git client (GitHub CLI, credential helper or SSH key):
 git push -u origin main
 ```
 
-Then import the repository in Vercel. The desktop application repository is never used for this website.
+Or with a fine-grained token that has *Contents: Read and write* on this repository:
+
+```sh
+git push -u origin main   # enter the token as the password when git asks
+```
+
+The desktop application repository is never used for this website.
 
 ---
 
@@ -238,8 +243,8 @@ The desktop application source code and its changelog were not available while t
 
 ## Known limitations
 
-- **GitHub push was not done.** No GitHub credentials were available in the build environment, so `devlaunch-website` exists as a complete local Git repository on `main` with an initial commit. Run the three commands under "First push to GitHub" with your account to publish it.
-- **Vercel deployment was not done.** No Vercel credentials were available. The site is instead published publicly on the Freebuff Sites host (production URL above), and the repo stays Vercel-compatible.
+- **GitHub push is pending credentials.** The public repository <https://github.com/Abdul-Mohiz07/devlaunch-website> was created on 2026-12-24 (empty, default branch `main`) and is set as `origin`, but the build environment has no Git write credentials (`git push` fails with `could not read Username`). Run `git push -u origin main` from `devlaunch-website/` with your GitHub account, or save a `GITHUB_TOKEN` project secret so the agent can push it.
+- **Vercel deployment is pending credentials.** No Vercel token was available. The site is published on the Freebuff Sites host (production URL above). Save a `VERCEL_TOKEN` project secret so the agent can create the Vercel project, deploy production and connect the GitHub repository for automatic deploys.
 - Lighthouse was not run: no Chrome or Chromium binary exists in the build environment. Measured on the live production site: home HTML TTFB about 0.2 s, all 16 routes return HTTP 200, no console errors in the tested flows.
 - Analytics are not implemented; `ANALYTICS_ENABLED` is reserved and no scripts load.
 - Contact is link-based (`mailto:` and GitHub Issues). There is intentionally no contact form because no email provider is configured.
