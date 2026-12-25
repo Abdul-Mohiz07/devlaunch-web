@@ -246,6 +246,7 @@ The desktop application source code and its changelog were not available while t
 
 - **GitHub push is complete.** The public repository <https://github.com/Abdul-Mohiz07/devlaunch-web> holds the full site on `main`.
 - **Vercel deployment is live.** Production URL: <https://devlaunchweb.vercel.app>. GitHub auto-deploy connection status is not verified from this environment — confirm in the Vercel project settings.
+- **Auto-deploy test:** a small test push was made to confirm Vercel redeploys on push to `main`. (Remove this line once verified.)
 - Lighthouse was not run: no Chrome or Chromium binary exists in the build environment. Measured on the live production site: home HTML TTFB about 0.2 s, all 16 routes return HTTP 200, no console errors in the tested flows.
 - Analytics are not implemented; `ANALYTICS_ENABLED` is reserved and no scripts load.
 - Contact is link-based (`mailto:` and GitHub Issues). There is intentionally no contact form because no email provider is configured.
