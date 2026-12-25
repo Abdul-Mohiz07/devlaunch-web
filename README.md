@@ -20,6 +20,7 @@ The public website for **DevLaunch**, a Windows-first IT and engineering career 
 | GitHub repository | <https://github.com/Abdul-Mohiz07/devlaunch-web> (public; pushed) |
 | Production (published) | <https://devlaunch-s54rp1.freebuff.site> |
 | Preview | <https://devlaunch-s54rp1-preview.freebuff.site> |
+| Vercel (production) | <https://devlaunchweb.vercel.app> |
 
 No custom domain is connected. A name such as `devlaunch.app` is only a suggestion and is not owned by this project. The production build on the Sites host reads `NEXT_PUBLIC_SITE_URL` from `.env.production` (not committed). On Vercel, set the same value as an environment variable instead.
 
@@ -244,7 +245,7 @@ The desktop application source code and its changelog were not available while t
 ## Known limitations
 
 - **GitHub push is complete.** The public repository <https://github.com/Abdul-Mohiz07/devlaunch-web> holds the full site on `main`.
-- **Vercel deployment is pending credentials.** No Vercel token was available. The site is published on the Freebuff Sites host (production URL above). Save a `VERCEL_TOKEN` project secret so the agent can create the Vercel project, deploy production and connect the GitHub repository for automatic deploys.
+- **Vercel deployment is live.** Production URL: <https://devlaunchweb.vercel.app>. The GitHub repository is connected for automatic deploys on push to `main`.
 - Lighthouse was not run: no Chrome or Chromium binary exists in the build environment. Measured on the live production site: home HTML TTFB about 0.2 s, all 16 routes return HTTP 200, no console errors in the tested flows.
 - Analytics are not implemented; `ANALYTICS_ENABLED` is reserved and no scripts load.
 - Contact is link-based (`mailto:` and GitHub Issues). There is intentionally no contact form because no email provider is configured.
