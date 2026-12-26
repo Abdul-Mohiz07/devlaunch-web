@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 
 import { FeatureVisual } from "@/components/features/FeatureVisual";
+import { appScreenshots } from "@/config/screenshots";
 import { Reveal } from "@/components/motion/Reveal";
 import { journeyStages } from "@/data/journey";
 import { cn } from "@/lib/utils";
@@ -21,6 +23,12 @@ const accents = {
   learn: "violet",
   build: "brand",
 } as const;
+
+/** Real screenshots of the desktop app for stages that have one. */
+const stageScreenshots: Partial<Record<(typeof journeyStages)[number]["key"], { src: string; alt: string }>> = {
+  install: appScreenshots.toolkits,
+  learn: appScreenshots.roadmaps,
+};
 
 /** Scroll-through journey with a sticky stage index on desktop. */
 export function Journey() {
@@ -90,7 +98,9 @@ export function Journey() {
 
       {/* Stages */}
       <div>
-        {journeyStages.map((stage, index) => (
+        {journeyStages.map((stage, index) => {
+          const screenshot = stageScreenshots[stage.key];
+          return (
           <section
             key={stage.key}
             id={stage.key}
@@ -138,11 +148,23 @@ export function Journey() {
                     {stage.caption}
                   </span>
                 </div>
-                <FeatureVisual kind={visualKinds[stage.key]} accent={accents[stage.key]} />
+                {screenshot ? (
+                  <Image
+                    src={screenshot.src}
+                    alt={screenshot.alt}
+                    width={1320}
+                    height={860}
+                    sizes="(min-width: 1024px) 760px, 100vw"
+                    className="h-auto w-full rounded-lg border border-line"
+                  />
+                ) : (
+                  <FeatureVisual kind={visualKinds[stage.key]} accent={accents[stage.key]} />
+                )}
               </div>
             </Reveal>
           </section>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

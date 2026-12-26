@@ -1,13 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { PointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, type Variants } from "motion/react";
 import { ArrowRight, Download, Sparkles } from "lucide-react";
 
-import { HeroVisual } from "@/components/home/HeroVisual";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { TextReveal } from "@/components/motion/TextReveal";
+import { appScreenshots } from "@/config/screenshots";
 import { isFreeDownloadConfirmed, siteConfig } from "@/config/site";
 
 export function Hero() {
@@ -121,9 +122,22 @@ export function Hero() {
           transition={{ duration: reduce ? 0.3 : 0.9, delay: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <HeroVisual parallaxX={parallaxX} parallaxY={parallaxY} />
-          <p className="relative z-30 mx-auto mt-1 w-fit rounded-full border border-line bg-night/85 px-3.5 py-1 text-center text-[11px] text-muted backdrop-blur-sm lg:mr-8">
-            Illustrative interface preview — not an app screenshot.
+          <motion.div
+            style={{ x: parallaxX, y: parallaxY }}
+            className="ring-gradient glass-strong glow-brand overflow-hidden rounded-2xl p-1.5 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.95)]"
+          >
+            <Image
+              src={appScreenshots.overview.src}
+              alt={appScreenshots.overview.alt}
+              width={1320}
+              height={860}
+              priority
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="h-auto w-full rounded-xl"
+            />
+          </motion.div>
+          <p className="relative z-30 mx-auto mt-2 w-fit rounded-full border border-line bg-night/85 px-3.5 py-1 text-center text-[11px] text-muted backdrop-blur-sm lg:mr-8">
+            Real screenshot — DevLaunch desktop app, Overview screen.
           </p>
         </motion.div>
       </div>
