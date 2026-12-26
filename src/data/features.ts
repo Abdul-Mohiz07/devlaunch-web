@@ -1,3 +1,5 @@
+import { appScreenshots } from "@/config/screenshots";
+
 export type FeatureIcon =
   | "compass"
   | "sparkles"
@@ -33,6 +35,8 @@ export type Feature = {
   accent: "brand" | "sky" | "violet";
   /** Layout weight in the bento grid. */
   span?: "wide" | "normal";
+  /** Real app screenshot, when one exists for this feature. */
+  screenshot?: { readonly src: string; readonly alt: string };
 };
 
 export const features: Feature[] = [
@@ -67,6 +71,7 @@ export const features: Feature[] = [
     visual: "scoring",
     accent: "violet",
     span: "wide",
+    screenshot: appScreenshots.toolkits,
   },
   {
     slug: "hardware-compatibility",
@@ -127,6 +132,7 @@ export const features: Feature[] = [
     icon: "route",
     visual: "roadmap",
     accent: "violet",
+    screenshot: appScreenshots.roadmaps,
   },
   {
     slug: "project-lab",

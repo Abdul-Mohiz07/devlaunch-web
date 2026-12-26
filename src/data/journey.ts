@@ -35,7 +35,7 @@ export const journeyStages: JourneyStage[] = [
       "Check hardware compatibility before you download",
       "Approve each installation step yourself",
     ],
-    caption: "Toolkits · illustrative preview",
+    caption: "Toolkits · real screenshot",
   },
   {
     key: "learn",
@@ -49,7 +49,7 @@ export const journeyStages: JourneyStage[] = [
       "Progress tracking across your roadmaps",
       "Curated resources and official documentation",
     ],
-    caption: "Learning Roadmaps · illustrative preview",
+    caption: "Learning Roadmaps · real screenshot",
   },
   {
     key: "build",
