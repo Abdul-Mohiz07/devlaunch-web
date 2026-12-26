@@ -98,6 +98,7 @@ src/
     docs/               DocsSidebar, DocBlocks
     ui/                 ButtonLink, CopyButton
   config/site.ts        Public product facts, navigation, reported pre-release fallback
+  config/screenshots.ts Real app screenshot URLs and alt text (pinned to a commit)
   data/                 disciplines.ts, features.ts, journey.ts, faq.ts, changelog.ts, docs-nav.ts
   lib/
     release-config.ts   Server-only env reader for release and contact settings
@@ -223,7 +224,7 @@ The desktop application repository is never used for this website.
 - `MotionConfig reducedMotion="user"` plus CSS `@media (prefers-reduced-motion: reduce)` rules disable movement, orbiting icons, floating cards, gradients and the page entrance fade. Content stays fully readable.
 - Animations use transforms and opacity. Orbit rings, floating cards and connection lines use CSS keyframes; there are no scroll event listeners that drive animation. Pointer parallax only runs on fine pointers and is spring-damped.
 - Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page, a skip link, visible focus rings, `aria-expanded`/`aria-controls` on the menu and FAQ accordion, `aria-pressed` on filters, `aria-live` status messages for search counts, copy feedback, download feedback and retry state.
-- Fonts are bundled locally through the `geist` package (no third-party font requests). The dashboard, feature visuals and logo are HTML/CSS/inline SVG, and the social sharing image is a static PNG in `public/` (keeping image-generation WASM out of the serverless bundle).
+- Fonts are bundled locally through the `geist` package (no third-party font requests). The dashboard, feature visuals and logo are HTML/CSS/inline SVG, and the social sharing image is a static PNG in `public/` (keeping image-generation WASM out of the serverless bundle). Real app screenshots load from the public DevLaunch repository on GitHub (pinned by commit SHA).
 
 ---
 
@@ -237,7 +238,7 @@ The desktop application source code and its changelog were not available while t
 4. **Discipline catalog** — the desktop app supports about 45 disciplines; the website catalog publishes the 24 listed in the brief. Add the rest to `src/data/disciplines.ts`.
 5. **Changelog details** — only v0.9.0 (release candidate, installer name and approximate size) and the planned v1.0.0 are confirmed. Earlier versions v0.4.0–v0.8.0 are listed without invented notes. Connect the GitHub Releases feed to publish real notes.
 6. **Privacy and Security open items** — exact local data folder path, API key encryption scope (AES-256-GCM "where applicable"), full list of external endpoints, and whether any optional telemetry exists. Both pages list these in an "Open items to confirm" box.
-7. **Real application screenshots** — none were available. All interface visuals are clearly labelled as illustrative previews, not app screenshots.
+7. **Real application screenshots** — three real app screenshots are used: Overview (home hero), Toolkits and Learning Roadmaps (features page and how-it-works journey). Source: `docs/images/` on branch `feature/learning-1.1.0` of <https://github.com/Abdul-Mohiz07/devlaunch>. All other interface visuals are illustrative previews and are labelled as such.
 8. **Release repository** — set `GITHUB_RELEASE_REPO` to the repository that will host the installers.
 
 ---
