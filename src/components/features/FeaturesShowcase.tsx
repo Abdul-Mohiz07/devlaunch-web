@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Check } from "lucide-react";
 
 import { FeatureIconTile } from "@/components/features/FeatureIcon";
@@ -47,7 +48,21 @@ export function FeaturesShowcase() {
                     </ul>
                   </div>
                   <div className={wide ? "" : "mt-auto"}>
-                    <FeatureVisual kind={feature.visual} accent={feature.accent} />
+                    {feature.screenshot ? (
+                      <div>
+                        <Image
+                          src={feature.screenshot.src}
+                          alt={feature.screenshot.alt}
+                          width={1320}
+                          height={860}
+                          sizes="(min-width: 1024px) 560px, 100vw"
+                          className="h-auto w-full rounded-xl border border-line"
+                        />
+                        <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-faint">Real screenshot</p>
+                      </div>
+                    ) : (
+                      <FeatureVisual kind={feature.visual} accent={feature.accent} />
+                    )}
                   </div>
                 </div>
               </SpotlightCard>

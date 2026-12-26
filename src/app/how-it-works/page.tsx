@@ -29,7 +29,7 @@ export default function HowItWorksPage() {
             gradientFrom={3}
           />
           <p className="mt-6 text-center text-xs text-faint">
-            Interface visuals on this page are illustrative previews, not screenshots of the desktop app.
+            Visuals labelled as real screenshots are from the DevLaunch desktop app. Other visuals are illustrative previews.
           </p>
         </div>
       </section>

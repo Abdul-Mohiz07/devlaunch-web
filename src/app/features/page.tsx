@@ -30,7 +30,7 @@ export default function FeaturesPage() {
             gradientFrom={5}
           />
           <p className="mt-6 text-center text-xs text-faint">
-            All visuals on this page are illustrative previews, not screenshots of the desktop application.
+            Visuals labelled as real screenshots are from the DevLaunch desktop app. Other visuals are illustrative previews.
           </p>
         </div>
       </section>
