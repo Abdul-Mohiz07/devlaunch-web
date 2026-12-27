@@ -61,6 +61,7 @@ export const publicRoutes: { path: string; priority: number; changeFrequency: "w
   { path: "/features", priority: 0.9, changeFrequency: "monthly" },
   { path: "/disciplines", priority: 0.9, changeFrequency: "monthly" },
   { path: "/how-it-works", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/learning-content", priority: 0.7, changeFrequency: "monthly" },
   { path: "/download", priority: 0.95, changeFrequency: "weekly" },
   { path: "/docs", priority: 0.8, changeFrequency: "monthly" },
   { path: "/docs/getting-started", priority: 0.8, changeFrequency: "monthly" },

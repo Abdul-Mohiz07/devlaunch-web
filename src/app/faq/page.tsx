@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Frequently Asked Questions",
   description:
-    "Answers about DevLaunch: supported operating systems, Node.js runtime, offline use, software installation approval, AI API keys, local data, 8 GB RAM and uninstalling.",
+    "Answers about DevLaunch: what it is, price, Windows support, the 45 disciplines, installation approval, offline use, where progress is stored, AI keys, reminders, review status and how to download it.",
   path: "/faq",
 });
 

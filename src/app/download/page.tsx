@@ -7,7 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { getSigningStatus, reportedRelease, siteConfig } from "@/config/site";
+import { getSigningStatus, siteConfig } from "@/config/site";
 import { getReleaseFeed } from "@/lib/releases";
 import { pageMetadata } from "@/lib/seo";
 import { cleanMarkdown, isMarkdownTableRule } from "@/lib/utils";
@@ -65,7 +65,7 @@ export default async function DownloadPage() {
   const feed = await getReleaseFeed();
   const signing = getSigningStatus();
   const installerFileName =
-    feed.status === "ok" && feed.featured?.installer ? feed.featured.installer.name : reportedRelease.installerName;
+    feed.status === "ok" && feed.featured?.installer ? feed.featured.installer.name : "DevLaunch-Setup-<version>.exe";
   const hashCommand = `Get-FileHash .\\${installerFileName} -Algorithm SHA256`;
 
   return (
@@ -84,7 +84,7 @@ export default async function DownloadPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 sm:px-8" aria-label="Release and download">
-        <DownloadPanel initialFeed={feed} signing={signing} reported={reportedRelease} />
+        <DownloadPanel initialFeed={feed} signing={signing} />
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">

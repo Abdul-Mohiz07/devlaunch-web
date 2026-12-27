@@ -1,14 +1,16 @@
 import {
+  Bell,
   BookOpen,
   Bot,
   Compass,
-  Cpu,
   FlaskConical,
+  Layers,
+  Map,
   PackageCheck,
   Route,
-  Sparkles,
   Stethoscope,
   TrendingUp,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,15 +19,17 @@ import { cn } from "@/lib/utils";
 
 export const featureIconMap: Record<FeatureIcon, LucideIcon> = {
   compass: Compass,
-  sparkles: Sparkles,
-  cpu: Cpu,
+  route: Route,
+  toolkit: Wrench,
   package: PackageCheck,
   stethoscope: Stethoscope,
-  route: Route,
+  layers: Layers,
+  map: Map,
   flask: FlaskConical,
   book: BookOpen,
   bot: Bot,
   trending: TrendingUp,
+  bell: Bell,
 };
 
 const accentClasses = {

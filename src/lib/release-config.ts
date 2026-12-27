@@ -12,6 +12,7 @@ export type ReleaseConfig = {
   token: string | null;
 };
 
+const DEFAULT_RELEASE_REPO = "Abdul-Mohiz07/devlaunch";
 const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
 /**
@@ -19,7 +20,7 @@ const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
  * Nothing here is exposed to the browser.
  */
 export function getReleaseConfig(): ReleaseConfig {
-  const rawRepo = process.env.GITHUB_RELEASE_REPO?.trim() ?? "";
+  const rawRepo = process.env.GITHUB_RELEASE_REPO?.trim() || DEFAULT_RELEASE_REPO;
   const rawChannel = process.env.GITHUB_RELEASE_CHANNEL?.trim().toLowerCase();
   const token = process.env.GITHUB_TOKEN?.trim() || null;
 
