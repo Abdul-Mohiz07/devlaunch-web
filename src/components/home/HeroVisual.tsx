@@ -32,7 +32,7 @@ type Ring = {
 const rings: Ring[] = [
   {
     key: "inner",
-    radius: 37.5,
+    radius: 40.5,
     duration: 80,
     direction: "normal",
     size: [26, 30],
@@ -43,7 +43,7 @@ const rings: Ring[] = [
   },
   {
     key: "middle",
-    radius: 44,
+    radius: 46,
     duration: 110,
     direction: "reverse",
     size: [22, 25],
@@ -57,7 +57,7 @@ const rings: Ring[] = [
   },
   {
     key: "outer",
-    radius: 49.5,
+    radius: 50.5,
     duration: 150,
     direction: "normal",
     size: [18, 21],
@@ -71,7 +71,7 @@ const rings: Ring[] = [
   },
   {
     key: "mobile",
-    radius: 47,
+    radius: 48,
     duration: 120,
     direction: "normal",
     size: [22, 22],
@@ -157,8 +157,11 @@ export function HeroVisual() {
           </div>
         </div>
 
-        <div className="absolute inset-x-[11%] top-1/2 sm:inset-x-[17%] z-20 -translate-y-1/2">
-          <Shot name="overview" priority caption={false} sizes="(min-width: 1024px) 470px, 78vw" />
+        {/* flex centring, not a translate, so the screenshot lands on whole pixels and stays sharp */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center">
+          <div className="w-[84%] sm:w-[74%]">
+            <Shot name="overview" priority caption={false} sizes="(min-width: 1024px) 520px, 84vw" className="hero-shot" />
+          </div>
         </div>
       </div>
       <p className="mx-auto mt-2 max-w-[640px] text-xs text-faint">

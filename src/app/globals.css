@@ -590,3 +590,12 @@
 .orbit-pulse {
   animation: orbit-pulse 5s ease-in-out infinite alternate;
 }
+
+/* Hero screenshot: a slightly brighter frame and a touch more brightness so it reads clearly */
+.hero-shot > div {
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+.hero-shot img {
+  filter: brightness(1.12) contrast(1.06);
+}
