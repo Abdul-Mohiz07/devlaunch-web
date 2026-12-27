@@ -67,7 +67,7 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative block rounded-lg px-3 py-2 text-[0.86rem] font-medium transition-colors duration-200",
+                    "relative block whitespace-nowrap rounded-lg px-2 py-2 text-[0.86rem] xl:px-3 font-medium transition-colors duration-200",
                     active ? "text-white" : "text-muted hover:text-ink",
                   )}
                 >
