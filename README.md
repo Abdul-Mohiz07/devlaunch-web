@@ -258,3 +258,7 @@ The desktop application source code and its changelog were not available while t
 ## License
 
 The website code in this repository belongs to the DevLaunch project. No licence is granted for the DevLaunch name, logo or desktop application.
+
+## Third-party logos
+
+The tool logos in the home-page hero (`public/tech/*.svg`) come from the [devicon](https://github.com/devicons/devicon) package (MIT). Each mark belongs to its owner and is shown only to indicate technologies used across the disciplines. The GitHub mark is recoloured for the dark background. Power BI and NumPy/Pandas were not used: Power BI is not in that set, and the other two were left out to keep the hero uncrowded.

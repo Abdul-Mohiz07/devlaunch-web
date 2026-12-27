@@ -6,7 +6,7 @@ import { ArrowRight, Download } from "lucide-react";
 
 import { Magnetic } from "@/components/motion/Magnetic";
 import { TextReveal } from "@/components/motion/TextReveal";
-import { Shot } from "@/components/product/Shot";
+import { HeroVisual } from "@/components/home/HeroVisual";
 import { isFreeDownloadConfirmed, siteConfig } from "@/config/site";
 
 export function Hero() {
@@ -36,7 +36,7 @@ export function Hero() {
         <div className="bg-grid mask-fade absolute inset-0 opacity-60" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
         <motion.div variants={container} initial="hidden" animate="show" className="relative z-10 text-center lg:text-left">
           <motion.div variants={item} className="flex justify-center lg:justify-start">
             <span className="chip border-line-strong bg-white/[0.03] text-slate-200">
@@ -46,7 +46,7 @@ export function Hero() {
 
           <h1
             id="hero-heading"
-            className="mt-6 text-[2.4rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]"
+            className="mt-6 text-[2.4rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.1rem]"
           >
             <TextReveal text="From zero experience" onMount delay={0.15} />
             <span className="block">
@@ -93,7 +93,7 @@ export function Hero() {
         </motion.div>
 
         <div className="relative">
-          <Shot name="overview" priority sizes="(min-width: 1024px) 620px, 100vw" />
+          <HeroVisual />
         </div>
       </div>
     </section>
