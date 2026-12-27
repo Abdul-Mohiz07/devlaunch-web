@@ -12,7 +12,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: "Is DevLaunch free?",
-    a: "No price or licence terms have been published yet, so this website does not claim that DevLaunch is free or paid. The source repository is public on GitHub. The terms will be stated on the download page when the first installer is released.",
+    a: "Pricing has not been announced, so this website makes no claim about it. Any terms will be stated on the Download page when the first installer is released.",
   },
   {
     q: "Is it a website or a desktop application?",

@@ -116,7 +116,7 @@ Set these in `.env.local` for local work and in **Vercel → Project → Setting
 
 | Variable | Public? | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL, without a trailing slash. Used by metadata, sitemap and robots. |
+| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL, without a trailing slash. Used by metadata, sitemap and robots. Recommended value: `https://devlaunchweb.vercel.app`. When unset on Vercel the build uses `VERCEL_PROJECT_PRODUCTION_URL`, which gives the same address. |
 | `GITHUB_RELEASE_REPO` | Server | `OWNER/REPOSITORY` that publishes installers as GitHub Releases. Leave empty to show the honest pre-release state. |
 | `GITHUB_RELEASE_CHANNEL` | Server | `stable` (default) or `prerelease`. `stable` never shows a release candidate as the stable download. |
 | `GITHUB_TOKEN` | Secret (server) | Optional. Needed only for a private release repository or a higher GitHub API rate limit. Never prefix it with `NEXT_PUBLIC_`. |
