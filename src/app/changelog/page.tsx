@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevLaunch version history: release candidates, earlier versions and the planned stable release. Release notes are read from published GitHub Releases when connected.",
+    "DevLaunch version history. Release notes are read from published GitHub Releases; today it lists the version in development.",
   path: "/changelog",
 });
 
@@ -98,10 +98,7 @@ export default async function ChangelogPage() {
           <div className="mb-8 flex items-start gap-3 rounded-2xl border border-line bg-white/[0.02] p-4 text-sm leading-relaxed text-muted">
             <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sky" />
             <p>
-              Live release notes are not connected yet. The history below is limited to confirmed facts: v0.9.0 is
-              the latest reported release candidate and v1.0.0 is planned. Detailed notes for earlier versions
-              (v0.4.0 to v0.8.0) will be published after they are verified against the desktop changelog. When a
-              GitHub Releases feed is connected, its notes replace this list automatically.
+              No version of DevLaunch has been published as a public release yet, so there are no release notes to read. The entry below describes the version that is in development. When GitHub Releases are published, their notes replace this list automatically.
             </p>
           </div>
         )}

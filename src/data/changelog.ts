@@ -11,52 +11,22 @@ export type FallbackRelease = {
 
 /**
  * Display-only release history used when no public GitHub Releases feed is
- * connected. Nothing here is invented: entries are limited to versions and
- * facts reported in the website brief. When a release feed is configured, the
- * changelog page shows the real release notes instead.
+ * connected. Nothing here is invented: the entry is limited to what the
+ * desktop repository's own progress page states. When the release feed lists
+ * published releases, the changelog page shows their real notes instead.
  */
 export const fallbackReleases: FallbackRelease[] = [
   {
-    version: "1.0.0",
+    version: "1.1.0",
     stage: "planned",
-    dateLabel: "Planned",
-    title: "Final stable release",
+    dateLabel: "In development",
+    title: "Learning platform for 45 disciplines",
     notes: [
-      "The final stable v1.0.0 release is planned separately.",
-      "It has not been released yet. This page will update automatically when the installer and GitHub Release are published.",
+      "A learning path for every one of the 45 disciplines, in six levels from orientation to expert.",
+      "898 modules, 239 projects, 3,278 quiz questions and 1,637 practical exercises written and integrated. Human review and learner trials are still outstanding.",
+      "A personal learning companion with study days and opt-in reminders. The Windows notification behaviour is still being tested on Windows.",
+      "This version has not been released. No installer is published.",
     ],
     verified: true,
   },
-  {
-    version: "0.9.0",
-    stage: "release-candidate",
-    dateLabel: "Release candidate",
-    title: "Latest reported release candidate",
-    notes: [
-      "Latest reported release candidate of DevLaunch.",
-      "Installer name: DevLaunch-Setup-0.9.0.exe (approximately 35.48 MB).",
-      "Detailed release notes are not published on this website yet. They will appear here when the public release feed is connected.",
-    ],
-    installer: { name: "DevLaunch-Setup-0.9.0.exe", sizeLabel: "≈ 35.48 MB" },
-    verified: false,
-  },
-  ...[
-    "0.8.0",
-    "0.7.0",
-    "0.6.0",
-    "0.5.0",
-    "0.4.2",
-    "0.4.1",
-    "0.4.0",
-  ].map<FallbackRelease>((version) => ({
-    version,
-    stage: "historical",
-    dateLabel: "Earlier version",
-    title: `DevLaunch v${version}`,
-    notes: [
-      "Listed in the DevLaunch release history.",
-      "Change details for this version have not been verified for publication on this website yet.",
-    ],
-    verified: false,
-  })),
 ];

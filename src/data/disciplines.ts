@@ -1,344 +1,1289 @@
-export type DisciplineCategory = "Computer Science & Software" | "Engineering";
+/**
+ * The 45 disciplines of the DevLaunch desktop app.
+ * Generated from the desktop repository (apps/server/src/db/seedFields.ts for the
+ * field facts, docs/curriculum/CATALOGUE.md for module, project, question and
+ * exercise counts). Commit 8163265 of feature/learning-1.1.0. Do not edit by hand:
+ * re-run the generator when the desktop catalogue changes.
+ */
+export type DisciplineGroup =
+  | "Data & Artificial Intelligence"
+  | "Software & Application Development"
+  | "IT, Infrastructure & Cybersecurity"
+  | "Electrical & Computer Engineering"
+  | "Mechanical, Robotics & Automation"
+  | "Civil, Chemical & Other Engineering";
+
+export type Edition = "full" | "compact";
+export type Difficulty = "low" | "moderate" | "high";
 
 export type Discipline = {
   slug: string;
   name: string;
-  category: DisciplineCategory;
+  group: DisciplineGroup;
   summary: string;
-  tools: string[];
-  learn: string[];
+  skills: string[];
+  languages: string[];
+  careers: string[];
+  difficulty: Difficulty;
+  modules: number;
+  projects: number;
+  questions: number;
+  exercises: number;
+  edition: Edition;
 };
 
-/**
- * Website catalog of supported disciplines.
- * The desktop app supports about 45 disciplines. This file lists the
- * disciplines documented for the website (24). Add entries here to publish
- * more from the desktop catalog — no component changes are needed.
- */
-export const disciplines: Discipline[] = [
-  // ---------------------------------------------------------------------
-  // Computer Science & Software
-  // ---------------------------------------------------------------------
-  {
-    slug: "data-science",
-    name: "Data Science",
-    category: "Computer Science & Software",
-    summary:
-      "Turn raw data into answers. Data science combines statistics, programming and storytelling to find patterns and support decisions.",
-    tools: ["Python", "Jupyter", "pandas", "PostgreSQL"],
-    learn: [
-      "Cleaning and exploring real datasets",
-      "Statistics and data visualisation",
-      "Building your first end-to-end analysis",
-    ],
-  },
-  {
-    slug: "machine-learning",
-    name: "Machine Learning",
-    category: "Computer Science & Software",
-    summary:
-      "Teach computers to find patterns and make predictions from data. You will train, test and improve models instead of writing every rule by hand.",
-    tools: ["Python", "scikit-learn", "Jupyter", "PyTorch"],
-    learn: [
-      "Supervised and unsupervised learning",
-      "Training, testing and evaluating models",
-      "Responsible use of model results",
-    ],
-  },
-  {
-    slug: "artificial-intelligence",
-    name: "Artificial Intelligence",
-    category: "Computer Science & Software",
-    summary:
-      "Go beyond model training into reasoning, language and intelligent systems. AI builds on machine learning to solve wider problems.",
-    tools: ["Python", "PyTorch", "Jupyter", "Git"],
-    learn: [
-      "Neural networks and deep learning basics",
-      "Working with language and vision models",
-      "Evaluating intelligent systems",
-    ],
-  },
-  {
-    slug: "web-development",
-    name: "Web Development",
-    category: "Computer Science & Software",
-    summary:
-      "Build the pages and apps people use in a browser. Web development covers structure, style, interaction and how a site reaches the internet.",
-    tools: ["VS Code", "Node.js", "Git", "React"],
-    learn: [
-      "HTML, CSS and JavaScript fundamentals",
-      "Building responsive interfaces",
-      "Publishing a project to the web",
-    ],
-  },
-  {
-    slug: "backend-development",
-    name: "Backend Development",
-    category: "Computer Science & Software",
-    summary:
-      "Build the logic behind an application: APIs, data storage, authentication and the parts users never see but always depend on.",
-    tools: ["Node.js", "PostgreSQL", "Docker", "Git"],
-    learn: [
-      "Designing APIs and data models",
-      "Working with databases from code",
-      "Deploying reliable services",
-    ],
-  },
-  {
-    slug: "mobile-development",
-    name: "Mobile Development",
-    category: "Computer Science & Software",
-    summary:
-      "Create apps for phones and tablets. Learn how mobile interfaces differ from desktop ones and how to ship an app to real devices.",
-    tools: ["React Native", "Android Studio", "VS Code", "Git"],
-    learn: [
-      "Mobile interface patterns",
-      "Device features and local storage",
-      "Building and testing an app",
-    ],
-  },
-  {
-    slug: "cybersecurity",
-    name: "Cybersecurity",
-    category: "Computer Science & Software",
-    summary:
-      "Protect systems, networks and data. Cybersecurity teaches you how attackers think and how defenders find and close weaknesses.",
-    tools: ["Linux", "Wireshark", "Python", "VirtualBox"],
-    learn: [
-      "Networking and system fundamentals",
-      "Common vulnerabilities and defences",
-      "Safe practice in lab environments",
-    ],
-  },
-  {
-    slug: "cloud-computing",
-    name: "Cloud Computing",
-    category: "Computer Science & Software",
-    summary:
-      "Run software on shared computers in data centres instead of one desktop. Learn how cloud platforms provide servers, storage and services on demand.",
-    tools: ["Linux", "Docker", "Git", "AWS CLI"],
-    learn: [
-      "Core cloud service models",
-      "Deploying and scaling applications",
-      "Cost awareness and cloud security basics",
-    ],
-  },
-  {
-    slug: "devops",
-    name: "DevOps",
-    category: "Computer Science & Software",
-    summary:
-      "Connect writing code with running it in production. DevOps focuses on automation, delivery pipelines and reliable operations.",
-    tools: ["Git", "Docker", "Linux", "Kubernetes"],
-    learn: [
-      "Version control and automation",
-      "Containers and delivery pipelines",
-      "Monitoring and reliable releases",
-    ],
-  },
-  {
-    slug: "game-development",
-    name: "Game Development",
-    category: "Computer Science & Software",
-    summary:
-      "Design and build interactive games. You will learn game mechanics, graphics, sound and how to finish a playable project.",
-    tools: ["Godot", "Blender", "VS Code", "Git"],
-    learn: [
-      "Game loops, scenes and levels",
-      "2D and 3D fundamentals",
-      "Finishing and sharing a small game",
-    ],
-  },
-  {
-    slug: "ui-ux-design",
-    name: "UI/UX Design",
-    category: "Computer Science & Software",
-    summary:
-      "Shape how products look, feel and work for real people. UI/UX design pairs research and interaction design with visual craft.",
-    tools: ["Figma", "VS Code", "Git"],
-    learn: [
-      "User research and wireframing",
-      "Interaction and visual design",
-      "Testing designs with users",
-    ],
-  },
-  {
-    slug: "database-administration",
-    name: "Database Administration",
-    category: "Computer Science & Software",
-    summary:
-      "Keep data safe, fast and available. Database administration covers database setup, backups, performance and access control.",
-    tools: ["PostgreSQL", "MySQL", "Linux", "pgAdmin"],
-    learn: [
-      "Database design and SQL",
-      "Backups, recovery and permissions",
-      "Performance tuning basics",
-    ],
-  },
-  {
-    slug: "networking",
-    name: "Networking",
-    category: "Computer Science & Software",
-    summary:
-      "Understand how computers talk to each other. Networking covers the protocols, hardware and configuration that keep data moving.",
-    tools: ["Wireshark", "Cisco Packet Tracer", "Linux", "VirtualBox"],
-    learn: [
-      "IP addressing, routing and switching",
-      "Protocols and traffic analysis",
-      "Designing and troubleshooting networks",
-    ],
-  },
-
-  // ---------------------------------------------------------------------
-  // Engineering
-  // ---------------------------------------------------------------------
-  {
-    slug: "electrical-engineering",
-    name: "Electrical Engineering",
-    category: "Engineering",
-    summary:
-      "Work with circuits, power and electrical systems. Electrical engineering spans power generation, electronics and control.",
-    tools: ["MATLAB", "Simulink", "LTspice", "Python"],
-    learn: [
-      "Circuit theory and analysis",
-      "Electrical machines and power systems",
-      "Simulation and measurement",
-    ],
-  },
-  {
-    slug: "electronics-engineering",
-    name: "Electronics Engineering",
-    category: "Engineering",
-    summary:
-      "Build the hardware behind modern devices. Electronics engineering covers components, circuit boards and embedded devices.",
-    tools: ["KiCad", "LTspice", "Arduino IDE", "Python"],
-    learn: [
-      "Analog and digital electronics",
-      "Schematic and PCB design",
-      "Testing and debugging circuits",
-    ],
-  },
-  {
-    slug: "mechanical-engineering",
-    name: "Mechanical Engineering",
-    category: "Engineering",
-    summary:
-      "Design, model and analyse machines and structures. Mechanical engineering turns ideas into parts that can be made and tested.",
-    tools: ["SolidWorks", "Fusion 360", "AutoCAD", "MATLAB"],
-    learn: [
-      "Mechanics and materials",
-      "CAD modelling and technical drawing",
-      "Stress and thermal analysis",
-    ],
-  },
-  {
-    slug: "civil-engineering",
-    name: "Civil Engineering",
-    category: "Engineering",
-    summary:
-      "Plan and build the infrastructure around us: structures, roads, water and bridges. Civil engineering combines design, materials and safety.",
-    tools: ["AutoCAD", "Revit", "STAAD.Pro", "MATLAB"],
-    learn: [
-      "Structural analysis and materials",
-      "Design drawings and modelling",
-      "Surveying and project planning",
-    ],
-  },
-  {
-    slug: "mechatronics",
-    name: "Mechatronics",
-    category: "Engineering",
-    summary:
-      "Join mechanical systems with electronics and software. Mechatronics engineers build machines that sense, decide and move.",
-    tools: ["MATLAB", "Simulink", "Fusion 360", "Arduino IDE"],
-    learn: [
-      "Mechanical design and electronics",
-      "Sensors, actuators and control",
-      "Building integrated systems",
-    ],
-  },
-  {
-    slug: "embedded-systems",
-    name: "Embedded Systems",
-    category: "Engineering",
-    summary:
-      "Program devices that live inside everyday products. Embedded systems sit close to the hardware, where memory and timing matter.",
-    tools: ["Arduino IDE", "STM32CubeIDE", "PlatformIO", "Python"],
-    learn: [
-      "Microcontroller programming in C and C++",
-      "Sensors, timing and low-level debugging",
-      "Building a working prototype",
-    ],
-  },
-  {
-    slug: "robotics",
-    name: "Robotics",
-    category: "Engineering",
-    summary:
-      "Make machines that perceive and act in the physical world. Robotics combines mechanics, electronics and intelligent control.",
-    tools: ["ROS 2", "Python", "Arduino IDE", "Gazebo"],
-    learn: [
-      "Kinematics and robot control",
-      "Sensors, mapping and planning",
-      "Simulation and real-robot testing",
-    ],
-  },
-  {
-    slug: "computer-engineering",
-    name: "Computer Engineering",
-    category: "Engineering",
-    summary:
-      "Live between hardware and software. Computer engineering designs the processors, devices and low-level systems software that computers run on.",
-    tools: ["Python", "C++", "Linux", "STM32CubeIDE"],
-    learn: [
-      "Digital logic and computer architecture",
-      "Operating systems and embedded programming",
-      "Hardware-software co-design",
-    ],
-  },
-  {
-    slug: "telecommunications",
-    name: "Telecommunications",
-    category: "Engineering",
-    summary:
-      "Move information across distance. Telecommunications covers mobile networks, fibre, radio and the systems that carry voice and data.",
-    tools: ["MATLAB", "Wireshark", "Simulink", "Python"],
-    learn: [
-      "Signals, modulation and networks",
-      "Mobile and wireless systems",
-      "Network design and troubleshooting",
-    ],
-  },
-  {
-    slug: "industrial-engineering",
-    name: "Industrial Engineering",
-    category: "Engineering",
-    summary:
-      "Make organisations work better. Industrial engineering studies people, processes and data to cut waste and improve quality.",
-    tools: ["Excel", "Python", "Power BI", "AnyLogic"],
-    learn: [
-      "Process analysis and improvement",
-      "Operations research and simulation",
-      "Data-driven decision making",
-    ],
-  },
-  {
-    slug: "chemical-engineering",
-    name: "Chemical Engineering",
-    category: "Engineering",
-    summary:
-      "Design the processes that turn raw materials into useful products. Chemical engineering balances chemistry with large-scale equipment and safety.",
-    tools: ["MATLAB", "Python", "Aspen HYSYS", "Excel"],
-    learn: [
-      "Process calculations and thermodynamics",
-      "Process simulation",
-      "Safety and plant design basics",
-    ],
-  },
+export const disciplineGroups: DisciplineGroup[] = [
+  "Data & Artificial Intelligence",
+  "Software & Application Development",
+  "IT, Infrastructure & Cybersecurity",
+  "Electrical & Computer Engineering",
+  "Mechanical, Robotics & Automation",
+  "Civil, Chemical & Other Engineering",
 ];
 
-export const disciplineCategories: ("All" | DisciplineCategory)[] = [
-  "All",
-  "Computer Science & Software",
-  "Engineering",
+export const disciplines: Discipline[] = [
+  {
+    "slug": "artificial-intelligence",
+    "name": "Artificial Intelligence",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Design intelligent systems capable of reasoning, perception, planning, and autonomous decision-making.",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "LLM APIs & Prompt Engineering",
+      "Vector Databases"
+    ],
+    "languages": [
+      "Python",
+      "TypeScript",
+      "C++"
+    ],
+    "careers": [
+      "AI Engineer",
+      "Applied AI Specialist",
+      "AI Solutions Architect"
+    ],
+    "difficulty": "high",
+    "modules": 25,
+    "projects": 10,
+    "questions": 125,
+    "exercises": 77,
+    "edition": "compact"
+  },
+  {
+    "slug": "big-data",
+    "name": "Big Data",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Process and analyze massive datasets across distributed clusters.",
+    "skills": [
+      "Distributed Systems",
+      "Apache Spark",
+      "SQL",
+      "Parquet/Iceberg"
+    ],
+    "languages": [
+      "Python",
+      "SQL",
+      "Scala"
+    ],
+    "careers": [
+      "Big Data Engineer",
+      "Distributed Data Architect"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "computer-vision",
+    "name": "Computer Vision",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Enable computers to interpret and process visual information from images and video streams.",
+    "skills": [
+      "OpenCV",
+      "PyTorch",
+      "Image Processing",
+      "CNN Architectures"
+    ],
+    "languages": [
+      "Python",
+      "C++"
+    ],
+    "careers": [
+      "Computer Vision Engineer",
+      "Perception Engineer",
+      "Imaging Software Developer"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "data-analytics",
+    "name": "Data Analytics",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Analyze historical business data, build dashboards, and answer operational questions with SQL and BI tools.",
+    "skills": [
+      "SQL",
+      "Excel / Spreadsheets",
+      "Power BI / Tableau",
+      "Data Cleaning"
+    ],
+    "languages": [
+      "SQL",
+      "Python",
+      "DAX"
+    ],
+    "careers": [
+      "Data Analyst",
+      "Business Intelligence Analyst",
+      "Operations Analyst"
+    ],
+    "difficulty": "low",
+    "modules": 24,
+    "projects": 9,
+    "questions": 114,
+    "exercises": 89,
+    "edition": "compact"
+  },
+  {
+    "slug": "data-engineering",
+    "name": "Data Engineering",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Build reliable ETL/ELT pipelines, data warehouses, and streaming ingestion systems.",
+    "skills": [
+      "Python",
+      "SQL",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "languages": [
+      "Python",
+      "SQL"
+    ],
+    "careers": [
+      "Data Engineer",
+      "Analytics Engineer",
+      "ETL Developer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 5,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "data-science",
+    "name": "Data Science",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Extract actionable insights from structured and unstructured data using statistics, programming, and machine learning.",
+    "skills": [
+      "Python",
+      "SQL",
+      "Statistics & Probability",
+      "Data Visualization"
+    ],
+    "languages": [
+      "Python",
+      "SQL",
+      "R"
+    ],
+    "careers": [
+      "Data Scientist",
+      "Quantitative Analyst",
+      "Applied Research Analyst"
+    ],
+    "difficulty": "moderate",
+    "modules": 27,
+    "projects": 11,
+    "questions": 127,
+    "exercises": 85,
+    "edition": "full"
+  },
+  {
+    "slug": "deep-learning",
+    "name": "Deep Learning",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Train multi-layer neural networks for vision, speech, sequence modeling, and generative tasks.",
+    "skills": [
+      "PyTorch",
+      "CUDA Basics",
+      "Neural Architectures",
+      "Calculus & Linear Algebra"
+    ],
+    "languages": [
+      "Python",
+      "C++"
+    ],
+    "careers": [
+      "Deep Learning Engineer",
+      "Research Engineer",
+      "Neural Network Specialist"
+    ],
+    "difficulty": "high",
+    "modules": 21,
+    "projects": 7,
+    "questions": 87,
+    "exercises": 61,
+    "edition": "compact"
+  },
+  {
+    "slug": "generative-ai",
+    "name": "Generative AI",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Build applications powered by large language models, multimodal models, RAG, and agentic workflows.",
+    "skills": [
+      "LLM APIs",
+      "Python / TypeScript",
+      "Vector Search",
+      "Evaluation Harnesses"
+    ],
+    "languages": [
+      "Python",
+      "TypeScript"
+    ],
+    "careers": [
+      "Generative AI Engineer",
+      "AI Application Developer",
+      "LLM Ops Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 2,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "machine-learning",
+    "name": "Machine Learning",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Build, train, evaluate, and productionize statistical models that learn patterns from data.",
+    "skills": [
+      "Python",
+      "Linear Algebra",
+      "Scikit-learn",
+      "Model Evaluation"
+    ],
+    "languages": [
+      "Python",
+      "SQL",
+      "C++"
+    ],
+    "careers": [
+      "Machine Learning Engineer",
+      "Applied ML Scientist",
+      "MLOps Engineer"
+    ],
+    "difficulty": "high",
+    "modules": 25,
+    "projects": 11,
+    "questions": 125,
+    "exercises": 97,
+    "edition": "compact"
+  },
+  {
+    "slug": "natural-language-processing",
+    "name": "Natural Language Processing",
+    "group": "Data & Artificial Intelligence",
+    "summary": "Process, understand, and generate human language using linguistic models and transformers.",
+    "skills": [
+      "Python",
+      "Transformers",
+      "Tokenization",
+      "Embeddings"
+    ],
+    "languages": [
+      "Python"
+    ],
+    "careers": [
+      "NLP Engineer",
+      "Computational Linguist",
+      "Search & Relevance Engineer"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 2,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "backend-development",
+    "name": "Backend Development",
+    "group": "Software & Application Development",
+    "summary": "Design server-side APIs, business logic, authentication, databases, and distributed services.",
+    "skills": [
+      "Node.js / Python / Go",
+      "PostgreSQL",
+      "REST APIs",
+      "Authentication"
+    ],
+    "languages": [
+      "TypeScript",
+      "Python",
+      "SQL"
+    ],
+    "careers": [
+      "Backend Engineer",
+      "API Developer",
+      "Platform Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "blockchain",
+    "name": "Blockchain",
+    "group": "Software & Application Development",
+    "summary": "Develop decentralized protocols, smart contracts, and cryptographic verification systems.",
+    "skills": [
+      "Cryptography Basics",
+      "Solidity / Rust",
+      "Smart Contract Testing",
+      "TypeScript"
+    ],
+    "languages": [
+      "Solidity",
+      "TypeScript",
+      "Rust"
+    ],
+    "careers": [
+      "Smart Contract Developer",
+      "Blockchain Engineer",
+      "Protocol Auditor"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "frontend-development",
+    "name": "Frontend Development",
+    "group": "Software & Application Development",
+    "summary": "Craft fast, accessible, interactive user interfaces in the browser.",
+    "skills": [
+      "TypeScript",
+      "React / Next.js",
+      "CSS / Tailwind",
+      "Accessibility (a11y)"
+    ],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "CSS"
+    ],
+    "careers": [
+      "Frontend Engineer",
+      "UI Engineer",
+      "Design Systems Engineer"
+    ],
+    "difficulty": "low",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "full-stack-development",
+    "name": "Full Stack Development",
+    "group": "Software & Application Development",
+    "summary": "Deliver end-to-end web products spanning UI, APIs, databases, and deployment.",
+    "skills": [
+      "TypeScript",
+      "React",
+      "Node.js / FastAPI",
+      "PostgreSQL"
+    ],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "SQL"
+    ],
+    "careers": [
+      "Full Stack Engineer",
+      "Product Engineer",
+      "Software Developer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "game-development",
+    "name": "Game Development",
+    "group": "Software & Application Development",
+    "summary": "Create interactive 2D and 3D games combining physics, rendering, audio, and gameplay logic.",
+    "skills": [
+      "Game Engines (Godot/Unity)",
+      "C# / GDScript / C++",
+      "Linear Algebra",
+      "3D/2D Assets"
+    ],
+    "languages": [
+      "C#",
+      "C++",
+      "GDScript"
+    ],
+    "careers": [
+      "Gameplay Programmer",
+      "Game Developer",
+      "Technical Artist"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "mobile-development",
+    "name": "Mobile Development",
+    "group": "Software & Application Development",
+    "summary": "Build native and cross-platform applications for Android and iOS devices.",
+    "skills": [
+      "Flutter / React Native / Kotlin",
+      "State Management",
+      "REST APIs",
+      "Mobile Emulators"
+    ],
+    "languages": [
+      "Dart",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "careers": [
+      "Mobile App Developer",
+      "Android Developer",
+      "Flutter Developer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "qa-testing",
+    "name": "Quality Assurance and Testing",
+    "group": "Software & Application Development",
+    "summary": "Ensure software reliability through automated end-to-end, API, and performance testing.",
+    "skills": [
+      "Test Automation",
+      "Playwright / Selenium",
+      "API Testing",
+      "CI Integration"
+    ],
+    "languages": [
+      "TypeScript",
+      "Python"
+    ],
+    "careers": [
+      "QA Automation Engineer",
+      "SDET",
+      "Quality Engineer"
+    ],
+    "difficulty": "low",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "software-engineering",
+    "name": "Software Engineering",
+    "group": "Software & Application Development",
+    "summary": "Apply engineering principles to design, build, test, and maintain reliable software systems.",
+    "skills": [
+      "Data Structures & Algorithms",
+      "System Design",
+      "Testing",
+      "Git Workflows"
+    ],
+    "languages": [
+      "Python",
+      "TypeScript",
+      "Java"
+    ],
+    "careers": [
+      "Software Engineer",
+      "Systems Developer",
+      "Technical Lead"
+    ],
+    "difficulty": "moderate",
+    "modules": 25,
+    "projects": 9,
+    "questions": 119,
+    "exercises": 72,
+    "edition": "compact"
+  },
+  {
+    "slug": "ui-ux-design",
+    "name": "UI/UX Design",
+    "group": "Software & Application Development",
+    "summary": "Design intuitive, accessible, and visually cohesive digital product experiences.",
+    "skills": [
+      "Wireframing",
+      "Figma",
+      "Design Systems",
+      "Typography & Color"
+    ],
+    "languages": [
+      "HTML/CSS (helpful)"
+    ],
+    "careers": [
+      "UI/UX Designer",
+      "Product Designer",
+      "Design Systems Designer"
+    ],
+    "difficulty": "low",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "web-development",
+    "name": "Web Development",
+    "group": "Software & Application Development",
+    "summary": "Build modern websites and web applications using HTML, CSS, JavaScript, and backend services.",
+    "skills": [
+      "HTML/CSS",
+      "JavaScript/TypeScript",
+      "Git",
+      "HTTP & REST APIs"
+    ],
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "HTML/CSS"
+    ],
+    "careers": [
+      "Web Developer",
+      "Frontend Developer",
+      "Full Stack Developer"
+    ],
+    "difficulty": "low",
+    "modules": 25,
+    "projects": 11,
+    "questions": 125,
+    "exercises": 82,
+    "edition": "full"
+  },
+  {
+    "slug": "cloud-computing",
+    "name": "Cloud Computing",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Architect, deploy, and manage scalable applications and infrastructure on cloud platforms.",
+    "skills": [
+      "Cloud Architecture",
+      "IAM & Security",
+      "Networking",
+      "Terraform"
+    ],
+    "languages": [
+      "Python",
+      "TypeScript",
+      "Bash"
+    ],
+    "careers": [
+      "Cloud Engineer",
+      "Cloud Architect",
+      "Cloud Security Specialist"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "cybersecurity",
+    "name": "Cybersecurity",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Protect networks, systems, applications, and data from unauthorized access and cyber threats.",
+    "skills": [
+      "Networking (TCP/IP)",
+      "Linux Administration",
+      "Packet Analysis",
+      "Vulnerability Assessment"
+    ],
+    "languages": [
+      "Python",
+      "Bash",
+      "PowerShell"
+    ],
+    "careers": [
+      "Security Analyst",
+      "SOC Analyst",
+      "Security Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 25,
+    "projects": 11,
+    "questions": 125,
+    "exercises": 75,
+    "edition": "compact"
+  },
+  {
+    "slug": "database-administration",
+    "name": "Database Administration",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Administer, tune, back up, and secure relational and NoSQL database systems.",
+    "skills": [
+      "SQL",
+      "PostgreSQL",
+      "Indexing & Query Plans",
+      "Backup & Recovery"
+    ],
+    "languages": [
+      "SQL",
+      "PL/pgSQL",
+      "Python"
+    ],
+    "careers": [
+      "Database Administrator (DBA)",
+      "Database Reliability Engineer",
+      "Data Architect"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "devops",
+    "name": "DevOps",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Automate software delivery, infrastructure provisioning, monitoring, and reliability engineering.",
+    "skills": [
+      "Linux",
+      "Docker",
+      "CI/CD",
+      "Terraform"
+    ],
+    "languages": [
+      "Bash",
+      "Python",
+      "YAML"
+    ],
+    "careers": [
+      "DevOps Engineer",
+      "Site Reliability Engineer (SRE)",
+      "Release Engineer"
+    ],
+    "difficulty": "high",
+    "modules": 25,
+    "projects": 11,
+    "questions": 125,
+    "exercises": 83,
+    "edition": "full"
+  },
+  {
+    "slug": "digital-forensics",
+    "name": "Digital Forensics",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Acquire, preserve, and analyze digital evidence from disks, memory, and network logs.",
+    "skills": [
+      "File Systems",
+      "Memory Analysis",
+      "Log Correlation",
+      "Chain of Custody"
+    ],
+    "languages": [
+      "Python",
+      "PowerShell",
+      "Bash"
+    ],
+    "careers": [
+      "Digital Forensics Analyst",
+      "DFIR Specialist",
+      "Threat Investigator"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "ethical-hacking",
+    "name": "Ethical Hacking",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Perform authorized penetration testing to uncover and remediate security weaknesses before attackers do.",
+    "skills": [
+      "Web Security (OWASP)",
+      "Nmap",
+      "Burp Suite",
+      "Linux CLI"
+    ],
+    "languages": [
+      "Python",
+      "Bash",
+      "JavaScript"
+    ],
+    "careers": [
+      "Penetration Tester",
+      "Application Security Engineer",
+      "Red Team Operator"
+    ],
+    "difficulty": "high",
+    "modules": 19,
+    "projects": 4,
+    "questions": 57,
+    "exercises": 19,
+    "edition": "compact"
+  },
+  {
+    "slug": "it-support",
+    "name": "IT Support",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Diagnose hardware, OS, software, and connectivity issues for users and organizations.",
+    "skills": [
+      "OS Troubleshooting",
+      "Hardware Diagnostics",
+      "Networking Basics",
+      "Scripting"
+    ],
+    "languages": [
+      "PowerShell",
+      "Bash"
+    ],
+    "careers": [
+      "IT Support Specialist",
+      "Desktop Support Technician",
+      "Junior SysAdmin"
+    ],
+    "difficulty": "low",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "networking",
+    "name": "Networking",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Design, configure, and troubleshoot computer networks, routing, switching, and protocols.",
+    "skills": [
+      "TCP/IP",
+      "Subnetting",
+      "Routing & Switching",
+      "Wireshark"
+    ],
+    "languages": [
+      "Python",
+      "Bash"
+    ],
+    "careers": [
+      "Network Engineer",
+      "Network Administrator",
+      "NetOps Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 25,
+    "projects": 11,
+    "questions": 125,
+    "exercises": 85,
+    "edition": "full"
+  },
+  {
+    "slug": "systems-administration",
+    "name": "Systems Administration",
+    "group": "IT, Infrastructure & Cybersecurity",
+    "summary": "Manage servers, operating systems, identity directories, backups, and enterprise infrastructure.",
+    "skills": [
+      "Windows Server / Linux",
+      "PowerShell / Bash",
+      "Virtualization",
+      "Networking"
+    ],
+    "languages": [
+      "PowerShell",
+      "Bash",
+      "Python"
+    ],
+    "careers": [
+      "Systems Administrator",
+      "Infrastructure Engineer",
+      "Linux Admin"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "computer-engineering",
+    "name": "Computer Engineering",
+    "group": "Electrical & Computer Engineering",
+    "summary": "Bridge hardware architecture and systems software, from digital logic to operating systems.",
+    "skills": [
+      "C / C++",
+      "Digital Logic",
+      "Computer Architecture",
+      "Linux"
+    ],
+    "languages": [
+      "C",
+      "C++",
+      "Python"
+    ],
+    "careers": [
+      "Computer Engineer",
+      "Hardware/Software Engineer",
+      "Systems Architect"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "electrical-engineering",
+    "name": "Electrical Engineering",
+    "group": "Electrical & Computer Engineering",
+    "summary": "Design, simulate, and analyze electrical circuits, power systems, signal processing, and control hardware.",
+    "skills": [
+      "Circuit Analysis",
+      "SPICE Simulation",
+      "PCB Design (KiCad)",
+      "Signal Processing"
+    ],
+    "languages": [
+      "Python",
+      "C",
+      "MATLAB/Octave"
+    ],
+    "careers": [
+      "Electrical Engineer",
+      "Hardware Design Engineer",
+      "Power Systems Engineer"
+    ],
+    "difficulty": "high",
+    "modules": 25,
+    "projects": 10,
+    "questions": 119,
+    "exercises": 91,
+    "edition": "compact"
+  },
+  {
+    "slug": "electronics-engineering",
+    "name": "Electronics Engineering",
+    "group": "Electrical & Computer Engineering",
+    "summary": "Develop analog and digital electronic circuits, semiconductor interfaces, and printed circuit boards.",
+    "skills": [
+      "Schematic Capture",
+      "PCB Layout (KiCad)",
+      "Analog/Digital Circuits",
+      "Oscilloscope Debugging"
+    ],
+    "languages": [
+      "C",
+      "Verilog",
+      "Python"
+    ],
+    "careers": [
+      "Electronics Engineer",
+      "PCB Layout Engineer",
+      "Hardware Test Engineer"
+    ],
+    "difficulty": "high",
+    "modules": 19,
+    "projects": 4,
+    "questions": 57,
+    "exercises": 19,
+    "edition": "compact"
+  },
+  {
+    "slug": "embedded-systems",
+    "name": "Embedded Systems",
+    "group": "Electrical & Computer Engineering",
+    "summary": "Write low-level firmware and real-time software for microcontrollers and resource-constrained hardware.",
+    "skills": [
+      "C / C++",
+      "PlatformIO / VS Code",
+      "MCU Peripherals (SPI/I2C/UART)",
+      "RTOS"
+    ],
+    "languages": [
+      "C",
+      "C++",
+      "Rust"
+    ],
+    "careers": [
+      "Embedded Software Engineer",
+      "Firmware Engineer",
+      "IoT Firmware Developer"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 4,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "internet-of-things",
+    "name": "Internet of Things",
+    "group": "Electrical & Computer Engineering",
+    "summary": "Connect physical sensors and microcontrollers to cloud backends, telemetry dashboards, and edge logic.",
+    "skills": [
+      "Embedded C++ / MicroPython",
+      "MQTT & HTTP",
+      "Python / Node.js",
+      "PostgreSQL"
+    ],
+    "languages": [
+      "C++",
+      "Python",
+      "TypeScript"
+    ],
+    "careers": [
+      "IoT Engineer",
+      "Edge Systems Developer",
+      "Connected Devices Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "telecommunications",
+    "name": "Telecommunications",
+    "group": "Electrical & Computer Engineering",
+    "summary": "Engineer wireless, optical, and IP communication networks and signal transmission systems.",
+    "skills": [
+      "Signals & Systems",
+      "Python / Octave",
+      "RF Basics",
+      "Wireshark"
+    ],
+    "languages": [
+      "Python",
+      "C",
+      "MATLAB/Octave"
+    ],
+    "careers": [
+      "Telecommunications Engineer",
+      "RF Engineer",
+      "Network Architect"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "aerospace-engineering",
+    "name": "Aerospace Engineering",
+    "group": "Mechanical, Robotics & Automation",
+    "summary": "Design and simulate aircraft, spacecraft, propulsion, aerodynamics, and flight control systems.",
+    "skills": [
+      "Fluid Dynamics",
+      "CAD",
+      "Python / Octave",
+      "Control Systems"
+    ],
+    "languages": [
+      "Python",
+      "C++",
+      "MATLAB/Octave"
+    ],
+    "careers": [
+      "Aerospace Engineer",
+      "Flight Software Engineer",
+      "Propulsion Analyst"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "automation",
+    "name": "Automation",
+    "group": "Mechanical, Robotics & Automation",
+    "summary": "Design industrial control loops, PLC logic, SCADA monitoring, and automated test rigs.",
+    "skills": [
+      "Control Logic",
+      "Python",
+      "Industrial Protocols",
+      "Electronics"
+    ],
+    "languages": [
+      "Python",
+      "Structured Text",
+      "C"
+    ],
+    "careers": [
+      "Automation Engineer",
+      "Controls Engineer",
+      "Test Systems Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "mechanical-engineering",
+    "name": "Mechanical Engineering",
+    "group": "Mechanical, Robotics & Automation",
+    "summary": "Design mechanical systems, CAD assemblies, thermal/structural simulations, and manufacturing workflows.",
+    "skills": [
+      "3D CAD (FreeCAD/Fusion)",
+      "Statics & Dynamics",
+      "FEA Basics",
+      "Technical Drawing"
+    ],
+    "languages": [
+      "Python",
+      "MATLAB/Octave"
+    ],
+    "careers": [
+      "Mechanical Design Engineer",
+      "CAD Engineer",
+      "Manufacturing Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 25,
+    "projects": 11,
+    "questions": 125,
+    "exercises": 98,
+    "edition": "compact"
+  },
+  {
+    "slug": "mechatronics",
+    "name": "Mechatronics",
+    "group": "Mechanical, Robotics & Automation",
+    "summary": "Integrate mechanical systems, electronics, control theory, and embedded software into smart machines.",
+    "skills": [
+      "CAD",
+      "Circuit Design",
+      "Embedded C/C++",
+      "Control Systems"
+    ],
+    "languages": [
+      "C",
+      "C++",
+      "Python"
+    ],
+    "careers": [
+      "Mechatronics Engineer",
+      "Automation Engineer",
+      "Electromechanical Designer"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "robotics",
+    "name": "Robotics",
+    "group": "Mechanical, Robotics & Automation",
+    "summary": "Build autonomous physical systems combining kinematics, perception, planning, and embedded control.",
+    "skills": [
+      "C++",
+      "Python",
+      "Linux",
+      "Kinematics"
+    ],
+    "languages": [
+      "C++",
+      "Python"
+    ],
+    "careers": [
+      "Robotics Engineer",
+      "Control Systems Engineer",
+      "Perception Engineer"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "biomedical-engineering",
+    "name": "Biomedical Engineering",
+    "group": "Civil, Chemical & Other Engineering",
+    "summary": "Apply engineering and data analysis to medical devices, biosignals, and healthcare technologies.",
+    "skills": [
+      "Signal Processing",
+      "Python",
+      "Embedded Sensors",
+      "Statistics"
+    ],
+    "languages": [
+      "Python",
+      "C",
+      "MATLAB/Octave"
+    ],
+    "careers": [
+      "Biomedical Engineer",
+      "Clinical Systems Engineer",
+      "Medical Device R&D"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "chemical-engineering",
+    "name": "Chemical Engineering",
+    "group": "Civil, Chemical & Other Engineering",
+    "summary": "Model chemical processes, thermodynamics, reaction kinetics, and plant scale-up workflows.",
+    "skills": [
+      "Thermodynamics",
+      "Process Simulation",
+      "Python / SciPy",
+      "Numerical Methods"
+    ],
+    "languages": [
+      "Python",
+      "MATLAB/Octave"
+    ],
+    "careers": [
+      "Process Engineer",
+      "Chemical Engineer",
+      "Simulation Specialist"
+    ],
+    "difficulty": "high",
+    "modules": 18,
+    "projects": 2,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "civil-engineering",
+    "name": "Civil Engineering",
+    "group": "Civil, Chemical & Other Engineering",
+    "summary": "Plan, analyze, and design structural, transportation, geotechnical, and water infrastructure.",
+    "skills": [
+      "2D/3D Drafting (LibreCAD/FreeCAD)",
+      "Structural Analysis",
+      "GIS (QGIS)",
+      "Excel / Python"
+    ],
+    "languages": [
+      "Python",
+      "SQL"
+    ],
+    "careers": [
+      "Structural Engineer",
+      "Civil Design Engineer",
+      "GIS Analyst"
+    ],
+    "difficulty": "moderate",
+    "modules": 23,
+    "projects": 10,
+    "questions": 103,
+    "exercises": 64,
+    "edition": "compact"
+  },
+  {
+    "slug": "environmental-engineering",
+    "name": "Environmental Engineering",
+    "group": "Civil, Chemical & Other Engineering",
+    "summary": "Design sustainable water, air, waste, and climate monitoring engineering solutions.",
+    "skills": [
+      "QGIS / Spatial Analysis",
+      "Python",
+      "Statistics",
+      "Environmental Modeling"
+    ],
+    "languages": [
+      "Python",
+      "R",
+      "SQL"
+    ],
+    "careers": [
+      "Environmental Engineer",
+      "Hydrology Analyst",
+      "Sustainability Systems Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  },
+  {
+    "slug": "industrial-engineering",
+    "name": "Industrial Engineering",
+    "group": "Civil, Chemical & Other Engineering",
+    "summary": "Optimize complex manufacturing, logistics, and operational processes using data and simulation.",
+    "skills": [
+      "Optimization",
+      "Statistics",
+      "Python / SQL",
+      "Process Simulation"
+    ],
+    "languages": [
+      "Python",
+      "SQL",
+      "R"
+    ],
+    "careers": [
+      "Industrial Engineer",
+      "Operations Research Analyst",
+      "Process Improvement Engineer"
+    ],
+    "difficulty": "moderate",
+    "modules": 18,
+    "projects": 3,
+    "questions": 54,
+    "exercises": 18,
+    "edition": "compact"
+  }
 ];

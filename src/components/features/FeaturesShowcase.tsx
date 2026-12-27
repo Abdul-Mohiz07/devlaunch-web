@@ -1,75 +1,56 @@
-"use client";
-
-import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check, Info } from "lucide-react";
 
 import { FeatureIconTile } from "@/components/features/FeatureIcon";
-import { FeatureVisual } from "@/components/features/FeatureVisual";
-import { SpotlightCard } from "@/components/motion/SpotlightCard";
-import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { Shot } from "@/components/product/Shot";
 import { features } from "@/data/features";
+import { cn } from "@/lib/utils";
 
-/** Full feature showcase. Each card has a stable anchor id for deep links. */
+/** All twelve features. Each has a stable anchor id for deep links. */
 export function FeaturesShowcase() {
   return (
-    <Stagger className="grid gap-4 lg:grid-cols-2" gap={0.06}>
+    <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
       {features.map((feature, index) => {
-        const wide = feature.span === "wide";
+        const flip = index % 2 === 1;
         return (
-          <StaggerItem key={feature.slug} className={wide ? "lg:col-span-2" : "h-full"}>
-            <div id={feature.slug} className="h-full scroll-mt-28">
-              <SpotlightCard className="panel group h-full p-6 transition-colors duration-300 hover:border-line-strong sm:p-7">
-                <div
-                  className={
-                    wide
-                      ? "grid h-full gap-6 md:grid-cols-[1.05fr_1fr] md:items-center"
-                      : "flex h-full flex-col gap-5"
-                  }
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <FeatureIconTile icon={feature.icon} accent={feature.accent} />
-                      <span className="font-mono text-xs text-faint">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <h2 className="mt-4 text-xl font-semibold tracking-tight text-white sm:text-[1.35rem]">
-                      {feature.title}
-                    </h2>
-                    <p className="mt-1 text-sm font-medium text-brand-soft/90">{feature.short}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{feature.description}</p>
-                    <ul className="mt-4 grid gap-2">
-                      {feature.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2.5 text-sm text-slate-300">
-                          <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className={wide ? "" : "mt-auto"}>
-                    {feature.screenshot ? (
-                      <div>
-                        <Image
-                          src={feature.screenshot.src}
-                          alt={feature.screenshot.alt}
-                          width={1320}
-                          height={860}
-                          sizes="(min-width: 1024px) 560px, 100vw"
-                          className="h-auto w-full rounded-xl border border-line"
-                        />
-                        <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-faint">Real screenshot</p>
-                      </div>
-                    ) : (
-                      <FeatureVisual kind={feature.visual} accent={feature.accent} />
-                    )}
-                  </div>
+          <li key={feature.slug} id={feature.slug} className="scroll-mt-28 bg-night p-6 sm:p-9">
+            <article
+              className={cn(
+                "grid gap-8 lg:items-center lg:gap-12",
+                feature.shot ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,640px)]",
+              )}
+            >
+              <div className={cn(flip && feature.shot && "lg:order-2")}>
+                <div className="flex items-center gap-3">
+                  <FeatureIconTile icon={feature.icon} />
+                  <span className="font-mono text-xs text-faint">{String(index + 1).padStart(2, "0")}</span>
                 </div>
-              </SpotlightCard>
-            </div>
-          </StaggerItem>
+                <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white">{feature.title}</h2>
+                <p className="mt-1.5 text-sm font-medium text-brand-soft">{feature.short}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{feature.description}</p>
+                <ul className="mt-4 grid gap-2">
+                  {feature.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5 text-sm text-slate-300">
+                      <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                {feature.note ? (
+                  <p className="mt-4 flex items-start gap-2 rounded-lg border border-line bg-white/[0.02] px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+                    <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky" />
+                    {feature.note}
+                  </p>
+                ) : null}
+              </div>
+              {feature.shot ? (
+                <div className={cn(flip && "lg:order-1")}>
+                  <Shot name={feature.shot} sizes="(min-width: 1024px) 560px, 100vw" />
+                </div>
+              ) : null}
+            </article>
+          </li>
         );
       })}
-    </Stagger>
+    </ol>
   );
 }

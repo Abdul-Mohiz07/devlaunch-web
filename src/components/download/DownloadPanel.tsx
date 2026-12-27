@@ -14,21 +14,13 @@ import {
 } from "lucide-react";
 
 import { CopyButton } from "@/components/ui/CopyButton";
-import type { SigningStatus } from "@/config/site";
+import { repoLinks, type SigningStatus } from "@/config/site";
 import type { ReleaseFeed, ReleaseInfo } from "@/lib/release-types";
 import { formatDate } from "@/lib/utils";
-
-type ReportedRelease = {
-  version: string;
-  installerName: string;
-  installerSizeLabel: string;
-  plannedStableVersion: string;
-};
 
 type DownloadPanelProps = {
   initialFeed: ReleaseFeed;
   signing: SigningStatus;
-  reported: ReportedRelease;
 };
 
 function signingLabel(status: SigningStatus): string {
@@ -109,7 +101,7 @@ function InstallerCta({
   );
 }
 
-export function DownloadPanel({ initialFeed, signing, reported }: DownloadPanelProps) {
+export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
   const [feed, setFeed] = useState<ReleaseFeed>(initialFeed);
   const [downloadState, setDownloadState] = useState<"idle" | "started">("idle");
   const [retrying, setRetrying] = useState(false);
@@ -136,73 +128,44 @@ export function DownloadPanel({ initialFeed, signing, reported }: DownloadPanelP
   // ------------------------------------------------------------------
   if (feed.status === "unconfigured") {
     return (
-      <div className="ring-gradient panel relative overflow-hidden p-6 sm:p-8">
-        <div aria-hidden="true" className="absolute -right-20 -top-24 h-56 w-56 rounded-full bg-amber/10 blur-3xl" />
-        <div className="relative">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="chip border-amber/30 bg-amber/10 text-amber-100">
-              <AlertTriangle aria-hidden="true" className="h-3.5 w-3.5" />
-              Release candidate
-            </span>
-            <span className="chip">Latest reported: v{reported.version}</span>
-          </div>
-
-          <h2 className="mt-5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            The stable installer is not published yet.
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-[0.95rem]">
-            DevLaunch v{reported.version} is the latest reported release candidate. It is not yet published
-            through the public release channel of this website, so there is no installer link to show.
-            The download will appear here automatically when a stable release is published. No download
-            link is shown until a real installer exists.
-          </p>
-
-          <div className="mt-6">
-            <button type="button" className="btn btn-disabled h-13 w-full px-7 text-[0.95rem] sm:w-auto" disabled>
-              <Download aria-hidden="true" className="h-[18px] w-[18px]" />
-              Installer not yet published
-            </button>
-          </div>
-
-          <dl className="mt-7 grid gap-x-8 rounded-xl border border-line bg-night/40 p-4 sm:grid-cols-2">
-            <MetaRow label="Current stage">Release candidate</MetaRow>
-            <MetaRow label="Reported version">v{reported.version}</MetaRow>
-            <MetaRow label="Installer name">
-              <span className="font-mono text-xs">{reported.installerName}</span>
-            </MetaRow>
-            <MetaRow label="Reported size">{reported.installerSizeLabel}</MetaRow>
-            <MetaRow label="Stable release">v{reported.plannedStableVersion} planned</MetaRow>
-            <MetaRow label="Platform">Windows 10/11 · 64-bit</MetaRow>
-          </dl>
-
-          {feed.reason === "invalid" ? (
-            <p className="mt-4 flex items-start gap-2 text-xs text-amber-200/90">
-              <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              The release repository setting on this deployment is not valid. It must use the form OWNER/REPOSITORY.
-            </p>
-          ) : null}
-
-          <p className="mt-4 flex items-start gap-2 text-xs text-faint">
+      <div className="panel relative overflow-hidden p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="chip border-amber/30 bg-amber/10 text-amber-100">
+            <AlertTriangle aria-hidden="true" className="h-3.5 w-3.5" />
+            No public installer yet
+          </span>
+        </div>
+        <h2 className="mt-5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          The first public installer is not released yet.
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+          This website is not connected to a release feed, so there is no installer link to show. No download
+          link appears until a real installer exists.
+        </p>
+        {feed.reason === "invalid" ? (
+          <p className="mt-4 flex items-start gap-2 text-xs text-amber-200/90">
             <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            {signingLabel(signing)} Read the installation guide for SmartScreen guidance.
+            The release repository setting on this deployment is not valid. It must use the form OWNER/REPOSITORY.
           </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/docs/installation" className="btn btn-secondary h-11 px-5 text-sm">
-              Read the installation guide
-            </Link>
-            <Link href="/changelog" className="btn btn-ghost h-11 px-4 text-sm">
-              View version history
-            </Link>
-          </div>
+        ) : null}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={repoLinks.releases}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary h-11 px-5 text-sm"
+          >
+            GitHub Releases
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+          <Link href="/docs/installation" className="btn btn-ghost h-11 px-4 text-sm">
+            Read the installation guide
+          </Link>
         </div>
       </div>
     );
   }
 
-  // ------------------------------------------------------------------
-  // API failure: clear error and a retry action, no invented data
-  // ------------------------------------------------------------------
   if (feed.status === "error") {
     return (
       <div className="panel border-rose/25 p-6 sm:p-8" role="alert">
@@ -245,9 +208,8 @@ export function DownloadPanel({ initialFeed, signing, reported }: DownloadPanelP
   const isStable = featured?.stage === "stable";
 
   return (
-    <div className="ring-gradient panel relative overflow-hidden p-6 sm:p-8">
-      <div aria-hidden="true" className="absolute -right-24 -top-24 h-60 w-60 rounded-full bg-brand/20 blur-3xl" />
-      <div className="relative">
+    <div className="panel relative overflow-hidden p-6 sm:p-8">
+            <div className="relative">
         <div className="flex flex-wrap items-center gap-2">
           {featured ? (
             <span
@@ -337,27 +299,46 @@ export function DownloadPanel({ initialFeed, signing, reported }: DownloadPanelP
         ) : (
           <>
             <h2 className="mt-5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              Stable release coming soon
+              The first public installer is not released yet.
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-              No stable release has been published yet, so there is no stable installer to download.
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+              The Windows installer is still being validated on real Windows machines, so no installer is
+              published. Test builds are never offered here. This page reads the public GitHub Releases of the
+              DevLaunch repository: when a stable release with a Windows installer is published, the download
+              button appears here automatically, together with its size and SHA-256 checksum.
               {latestPrerelease
-                ? ` A pre-release build is available: v${latestPrerelease.version} (release candidate).`
-                : " The download will appear here when the first stable GitHub Release is published."}
+                ? ` A pre-release build exists: v${latestPrerelease.version} (release candidate). It is not the stable release.`
+                : ""}
             </p>
-            {latestPrerelease?.htmlUrl ? (
+            <div className="mt-6">
+              <button type="button" className="btn btn-disabled h-13 w-full px-7 text-[0.95rem] sm:w-auto" disabled>
+                <Download aria-hidden="true" className="h-[18px] w-[18px]" />
+                Installer not yet released
+              </button>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href={latestPrerelease.htmlUrl}
+                href={repoLinks.releases}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary mt-6 h-11 px-5 text-sm"
+                className="btn btn-secondary h-11 px-5 text-sm"
               >
-                View release candidate on GitHub
+                See GitHub Releases
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </a>
-            ) : null}
+              <a
+                href={repoLinks.desktop}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost h-11 px-4 text-sm"
+              >
+                Follow development on GitHub
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </div>
             <p className="mt-4 text-xs text-faint">
-              {latestStable ? "" : "This page never labels a release candidate as stable."}
+              On GitHub, choose Watch, then Custom, then Releases to be notified when the installer is published.
+              {latestStable ? "" : " This page never labels a release candidate as stable."}
             </p>
           </>
         )}

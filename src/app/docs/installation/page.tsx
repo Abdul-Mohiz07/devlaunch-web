@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 
 import { Callout, DocHeader, DocSection, DocsPager } from "@/components/docs/DocBlocks";
-import { getSigningStatus, reportedRelease, siteConfig } from "@/config/site";
+import { getSigningStatus, siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -42,9 +42,8 @@ export default function InstallationPage() {
               runtime.
             </li>
             <li>
-              <strong>Installer name:</strong> <code>DevLaunch-Setup-&lt;version&gt;.exe</code>. The latest reported
-              release candidate installer is <code>{reportedRelease.installerName}</code> (approximately{" "}
-              {reportedRelease.installerSizeLabel.replace("≈ ", "")}).
+              <strong>Installer name:</strong> <code>DevLaunch-Setup-&lt;version&gt;.exe</code>. No installer has been published yet, so there is no
+              size or checksum to quote. They appear on the download page with the first release.
             </li>
             <li>
               <strong>Release status:</strong> check the <Link href="/download">download page</Link> before you

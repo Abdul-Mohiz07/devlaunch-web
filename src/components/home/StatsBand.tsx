@@ -1,55 +1,63 @@
-"use client";
+import Link from "next/link";
 
 import { Counter } from "@/components/motion/Counter";
-import { Stagger, StaggerItem } from "@/components/motion/Stagger";
-import { siteConfig } from "@/config/site";
+import { linkAudit, learningStats } from "@/config/site";
 
 const stats = [
-  {
-    value: siteConfig.counts.disciplines,
-    suffix: "+",
-    label: "Technical disciplines",
-    detail: "Across computing and engineering",
-  },
-  {
-    value: siteConfig.counts.sections,
-    suffix: "",
-    label: "Application sections",
-    detail: "One workspace from first look to first project",
-  },
-  {
-    value: siteConfig.counts.scoreDimensions,
-    suffix: "",
-    label: "Dimensions in every score",
-    detail: "Recommendations you can understand, not a random list",
-  },
+  { value: learningStats.disciplines, label: "Technical disciplines", detail: "In six groups, from data to civil engineering" },
+  { value: learningStats.modules, label: "Learning modules", detail: "Six levels in every discipline" },
+  { value: learningStats.projects, label: "Projects", detail: "With milestones and a testing checklist" },
+  { value: learningStats.questions, label: "Quiz questions", detail: "At least three per module" },
+  { value: learningStats.exercises, label: "Practical exercises", detail: "With a stated way to check your answer" },
+  { value: learningStats.resources, label: "Curated resources", detail: `${learningStats.lessonLinks.toLocaleString("en-US")} links placed inside lessons` },
 ] as const;
 
-/** Feature-based product numbers. No download counts, ratings or testimonials. */
+/** The confirmed learning-platform numbers, with the limits of what they prove. */
 export function StatsBand() {
   return (
-    <section aria-label="DevLaunch at a glance" className="relative mx-auto max-w-6xl px-5 sm:px-8">
-      <Stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" gap={0.08}>
+    <section id="numbers" aria-labelledby="numbers-title" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 pb-8 sm:px-8">
+      <h2 id="numbers-title" className="sr-only">
+        DevLaunch learning content in numbers
+      </h2>
+      <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => (
-          <StaggerItem key={stat.label}>
-            <div className="panel h-full p-5">
-              <p className="font-mono text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                <Counter value={stat.value} suffix={stat.suffix} />
-              </p>
-              <p className="mt-2 text-sm font-medium text-slate-200">{stat.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-faint">{stat.detail}</p>
-            </div>
-          </StaggerItem>
-        ))}
-        <StaggerItem>
-          <div className="panel relative h-full overflow-hidden p-5">
-            <div aria-hidden="true" className="absolute -right-8 -top-10 h-28 w-28 rounded-full bg-brand/20 blur-2xl" />
-            <p className="relative font-mono text-3xl font-semibold tracking-tight text-ink sm:text-4xl">x64</p>
-            <p className="relative mt-2 text-sm font-medium text-slate-200">Windows 10/11 desktop app</p>
-            <p className="relative mt-1 text-xs leading-relaxed text-faint">A native desktop workflow for 64-bit Windows</p>
+          <div key={stat.label} className="flex flex-col bg-night p-6">
+            <dd className="order-1 font-mono text-4xl font-semibold tracking-tight text-ink sm:text-[2.75rem]">
+              <Counter value={stat.value} />
+            </dd>
+            <dt className="order-2 mt-2 text-sm font-medium text-slate-200">{stat.label}</dt>
+            <dd className="order-3 mt-1 text-xs leading-relaxed text-faint">{stat.detail}</dd>
           </div>
-        </StaggerItem>
-      </Stagger>
+        ))}
+      </dl>
+
+      <div className="mt-6 grid gap-6 rounded-2xl border border-line bg-white/[0.015] p-6 text-sm leading-relaxed text-muted lg:grid-cols-3">
+        <div>
+          <h3 className="text-sm font-semibold text-white">Two editions, stated plainly</h3>
+          <p className="mt-2">
+            {learningStats.fullEditionDisciplines} disciplines have the full-depth edition ({learningStats.fullEditionModules} modules):
+            Data Science, DevOps, Networking and Web Development. The other {learningStats.compactEditionDisciplines} are a shorter compact
+            edition ({learningStats.compactEditionModules} modules). Compact paths are useful as they are, but they are not as deep.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold text-white">Written, not yet reviewed</h3>
+          <p className="mt-2">
+            All 45 paths are written and built into the app. Review by professional instructors and trials with real learners are
+            still to come, and engineering paths are waiting for subject-expert review.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold text-white">What the link check covers</h3>
+          <p className="mt-2">
+            A separate audit covers {linkAudit.unique} addresses: {linkAudit.openedAndRead} opened and read, {linkAudit.redirectedAndRead} redirected
+            to a page that was opened and read, {linkAudit.unverified} not yet verified and {linkAudit.replaced} replaced after it broke.{" "}
+            <Link href="/learning-content" className="text-brand-soft underline underline-offset-4 hover:text-indigo-200">
+              Details
+            </Link>
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

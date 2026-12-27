@@ -6,13 +6,13 @@ import { FeaturesShowcase } from "@/components/features/FeaturesShowcase";
 import { Reveal } from "@/components/motion/Reveal";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { secondarySections } from "@/data/features";
+import { otherSections } from "@/data/features";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Features",
   description:
-    "Explore DevLaunch features: technical disciplines, six-dimensional tool recommendations, hardware compatibility, the Installation Center, Environment Doctor, learning roadmaps, Project Lab, Knowledge Center, AI Assistant and career progress.",
+    "The twelve features of DevLaunch: Field Explorer, Career Pathways, Toolkits, Installation Center, Environment Doctor, Environment Manager, Learning Roadmaps, Project Lab, Knowledge Center, AI Assistant, Progress Tracking and Reminders.",
   path: "/features",
 });
 
@@ -25,12 +25,12 @@ export default function FeaturesPage() {
           <SectionHeading
             as="h1"
             eyebrow="Features"
-            title="Built to take you from curious to capable."
-            description="DevLaunch brings discovery, setup, learning and building into one focused desktop app. Every feature exists to remove one more reason to stop."
+            title="Twelve features, one desktop app."
+            description="Discovery, setup, learning and building in one place. Everything on this page exists in the app today, and each limit is stated where it applies."
             gradientFrom={5}
           />
           <p className="mt-6 text-center text-xs text-faint">
-            Visuals labelled as real screenshots are from the DevLaunch desktop app. Other visuals are illustrative previews.
+            All screenshots are real, taken from the DevLaunch 1.1.0 development build.
           </p>
         </div>
       </section>
@@ -42,7 +42,6 @@ export default function FeaturesPage() {
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
         <Reveal>
           <div className="panel relative overflow-hidden p-6 sm:p-8">
-            <div aria-hidden="true" className="absolute -right-16 -top-20 h-48 w-48 rounded-full bg-sky/10 blur-3xl" />
             <div className="relative grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
               <div>
                 <p className="eyebrow">Also inside every release</p>
@@ -50,12 +49,11 @@ export default function FeaturesPage() {
                   Fourteen sections in one workspace.
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-                  Alongside the features above, DevLaunch includes {secondarySections.join(", ")}.
-                  Together they make up the 14 application sections of the desktop app.
+                  Besides the twelve features above, the app has {otherSections.join(", ")}. Together they make up the 14 sections of the desktop app.
                 </p>
               </div>
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                {secondarySections.map((section) => (
+                {otherSections.map((section) => (
                   <li
                     key={section}
                     className="flex items-center justify-between rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-sm text-slate-200"

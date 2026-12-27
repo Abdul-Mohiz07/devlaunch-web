@@ -1,68 +1,127 @@
+import type { ScreenshotKey } from "@/config/screenshots";
+
+export type JourneyKey = "discover" | "prepare" | "install" | "learn" | "practice" | "build" | "track";
+
 export type JourneyStage = {
-  key: "discover" | "install" | "learn" | "build";
+  key: JourneyKey;
   number: string;
   label: string;
   title: string;
   summary: string;
   bullets: string[];
-  caption: string;
+  shot: ScreenshotKey;
 };
 
+/** The seven connected stages: Discover, Prepare, Install, Learn, Practice, Build, Track. */
 export const journeyStages: JourneyStage[] = [
   {
     key: "discover",
     number: "01",
     label: "Discover",
-    title: "Choose a technical discipline and explore what it involves.",
+    title: "Find the technical field that fits you.",
     summary:
-      "Open Field Explorer to browse the fields DevLaunch supports. Each field is explained in plain words so you can compare options without a background in IT.",
+      "Open Field Explorer and compare 45 disciplines in plain language: what professionals do, which skills and languages they use, typical roles and how hard the field is for a beginner.",
     bullets: [
-      "Browse about 45 technical disciplines",
-      "Read a beginner-friendly introduction to each field",
-      "Use Career Switcher if you are moving from another career",
+      "45 disciplines in six groups, from data and AI to civil and chemical engineering",
+      "Roles, skills, languages and a recommended learning order for each",
+      "Save the fields you are considering as active career paths",
     ],
-    caption: "Field Explorer · illustrative preview",
+    shot: "fields",
+  },
+  {
+    key: "prepare",
+    number: "02",
+    label: "Prepare",
+    title: "Learn what your field needs, and what your PC can handle.",
+    summary:
+      "Every discipline has a toolkit. Each tool explains why you need it, offers alternatives, including free and cloud ones, and checks your hardware before you download anything.",
+    bullets: [
+      "A hardware compatibility check for each recommended tool",
+      "Free, open-source and cloud alternatives are labelled",
+      "Environment Doctor looks for Python, Node.js, Git, PATH and winget",
+    ],
+    shot: "toolkits",
   },
   {
     key: "install",
-    number: "02",
+    number: "03",
     label: "Install",
-    title: "Discover relevant software, check hardware compatibility and install supported tools.",
+    title: "Install supported tools, one approved step at a time.",
     summary:
-      "DevLaunch recommends tools for your discipline with a six-dimensional score. Check whether your PC can run each tool, then install supported software through reviewed recipes with your approval.",
+      "Prepare an installation and DevLaunch shows the exact command. Nothing runs until you approve it. Jobs go through the Windows package manager in a queue you can cancel or retry.",
     bullets: [
-      "See explained recommendations, not a random list",
-      "Check hardware compatibility before you download",
-      "Approve each installation step yourself",
+      "The command you see is the command that runs",
+      "Explicit approval before every installation",
+      "A history of what was installed and what failed",
     ],
-    caption: "Toolkits · real screenshot",
+    shot: "install",
   },
   {
     key: "learn",
-    number: "03",
+    number: "04",
     label: "Learn",
-    title: "Follow structured roadmaps and access useful resources.",
+    title: "Follow a structured path from Orientation to Expert.",
     summary:
-      "Pick your discipline roadmap and move through its stages. Track your learning progress, and use the Knowledge Center and AI Assistant when you need help.",
+      "Each discipline has a six-level learning path with modules, estimated hours and milestones. A placement check lets you skip what you already know.",
     bullets: [
-      "Structured stages with clear milestones",
-      "Progress tracking across your roadmaps",
-      "Curated resources and official documentation",
+      "Orientation, Beginner, Foundation, Intermediate, Advanced and Expert levels",
+      "A forecast of how long a level takes at your weekly study goal",
+      "Courses and books to go further",
     ],
-    caption: "Learning Roadmaps · real screenshot",
+    shot: "roadmap",
+  },
+  {
+    key: "practice",
+    number: "05",
+    label: "Practice",
+    title: "Do the exercises, then test yourself.",
+    summary:
+      "Lessons include hands-on exercises that tell you how you will know you are right, and a multiple-choice check. You need 70 percent and can repeat it as often as you like.",
+    bullets: [
+      "3,278 quiz questions and 1,637 practical exercises",
+      "Hints on exercises, and your best quiz score is kept",
+      "Study time is recorded so you can see your week",
+    ],
+    shot: "practice",
   },
   {
     key: "build",
-    number: "04",
+    number: "06",
     label: "Build",
-    title: "Complete projects, track progress and develop a portfolio.",
+    title: "Finish projects you can show to others.",
     summary:
-      "Apply what you learned in Project Lab. Complete practical projects, close your skill gaps and build evidence you can show to employers.",
+      "Project Lab breaks a project into milestones with a testing checklist and the skills it trains. Link your own GitHub repository and keep notes as you go.",
     bullets: [
-      "Practical project guidance",
-      "Skill gap analysis against your target path",
-      "A portfolio built from real work",
+      "239 projects across the 45 disciplines",
+      "Each project is marked with a level, such as Beginner",
+      "A status for every project, starting at Not Started",
     ],
-    caption: "Project Lab · illustrative preview",
+    shot: "projects",
+  },
+  {
+    key: "track",
+    number: "07",
+    label: "Track",
+    title: "See your progress, saved on your own computer.",
+    summary:
+      "The Overview shows toolkit readiness, hardware health, your installation queue and roadmap progress. Everything is stored locally, and you can switch on reminders when you want a nudge.",
+    bullets: [
+      "Progress saved in a local database on your PC",
+      "Backups and restore, and deletion of your personal data",
+      "Opt-in reminders after 24 hours without learning",
+    ],
+    shot: "overview",
   },
 ];
+
+/** The eight steps of "How it works", each tied to a part of the app. */
+export const howSteps = [
+  { title: "Choose a technical field", where: "Field Explorer", text: "Compare 45 disciplines and pick the one that interests you." },
+  { title: "Understand your career path", where: "Career Pathways", text: "See typical roles, skills and a recommended learning order, then save your path." },
+  { title: "Check your computer's readiness", where: "Toolkits and Environment Doctor", text: "Find out which tools your hardware can run and what is missing on your PC." },
+  { title: "Install the necessary software", where: "Installation Center", text: "Review each command, approve it and let the queue do the work." },
+  { title: "Follow your learning roadmap", where: "Learning Roadmaps", text: "Work through six levels, from Orientation to Expert." },
+  { title: "Complete practical exercises", where: "Lessons", text: "Practise in every module, then check yourself with a short quiz." },
+  { title: "Build portfolio projects", where: "Project Lab", text: "Finish milestones, link your repository and keep notes." },
+  { title: "Track your progress", where: "Overview and Progress", text: "See what you finished and what is next, stored locally on your PC." },
+] as const;

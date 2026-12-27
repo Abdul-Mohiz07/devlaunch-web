@@ -116,7 +116,7 @@ Set these in `.env.local` for local work and in **Vercel → Project → Setting
 
 | Variable | Public? | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL, without a trailing slash. Used by metadata, sitemap and robots. |
+| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL, without a trailing slash. Used by metadata, sitemap and robots. Recommended value: `https://devlaunchweb.vercel.app`. When unset on Vercel the build uses `VERCEL_PROJECT_PRODUCTION_URL`, which gives the same address. |
 | `GITHUB_RELEASE_REPO` | Server | `OWNER/REPOSITORY` that publishes installers as GitHub Releases. Leave empty to show the honest pre-release state. |
 | `GITHUB_RELEASE_CHANNEL` | Server | `stable` (default) or `prerelease`. `stable` never shows a release candidate as the stable download. |
 | `GITHUB_TOKEN` | Secret (server) | Optional. Needed only for a private release repository or a higher GitHub API rate limit. Never prefix it with `NEXT_PUBLIC_`. |
@@ -258,3 +258,7 @@ The desktop application source code and its changelog were not available while t
 ## License
 
 The website code in this repository belongs to the DevLaunch project. No licence is granted for the DevLaunch name, logo or desktop application.
+
+## Third-party logos
+
+The tool logos in the home-page hero (`public/tech/*.svg`) come from the [devicon](https://github.com/devicons/devicon) package (MIT). Each mark belongs to its owner and is shown only to indicate technologies used across the disciplines. The GitHub mark is recoloured for the dark background. Power BI and NumPy/Pandas were not used: Power BI is not in that set, and the other two were left out to keep the hero uncrowded.

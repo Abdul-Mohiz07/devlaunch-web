@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
-import { DisciplinesTeaser } from "@/components/home/DisciplinesTeaser";
+import { DisciplineIndex } from "@/components/home/DisciplineIndex";
 import { DownloadCta } from "@/components/home/DownloadCta";
-import { FeaturePreview } from "@/components/home/FeaturePreview";
 import { Hero } from "@/components/home/Hero";
+import { HowSteps } from "@/components/home/HowSteps";
 import { JourneyStrip } from "@/components/home/JourneyStrip";
 import { StatsBand } from "@/components/home/StatsBand";
-import { reportedRelease, siteConfig } from "@/config/site";
+import { WhyDevLaunch } from "@/components/home/WhyDevLaunch";
+import { ProductTour } from "@/components/product/ProductTour";
+import { siteConfig } from "@/config/site";
 import { getSiteUrl, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -33,7 +35,6 @@ export default function HomePage() {
     applicationCategory: "DeveloperApplication",
     description: siteConfig.description,
     url: `${siteUrl}/download`,
-    softwareVersion: `${reportedRelease.version} (release candidate)`,
   };
 
   return (
@@ -47,10 +48,12 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
       />
       <Hero />
-      <StatsBand />
       <JourneyStrip />
-      <FeaturePreview />
-      <DisciplinesTeaser />
+      <ProductTour />
+      <DisciplineIndex />
+      <StatsBand />
+      <HowSteps />
+      <WhyDevLaunch />
       <DownloadCta />
     </>
   );
