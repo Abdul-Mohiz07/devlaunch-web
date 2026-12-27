@@ -261,4 +261,4 @@ The website code in this repository belongs to the DevLaunch project. No licence
 
 ## Third-party logos
 
-The tool logos in the home-page hero (`public/tech/*.svg`) come from the [devicon](https://github.com/devicons/devicon) package (MIT). Each mark belongs to its owner and is shown only to indicate technologies used across the disciplines. The GitHub mark is recoloured for the dark background. Power BI and NumPy/Pandas were not used: Power BI is not in that set, and the other two were left out to keep the hero uncrowded.
+The technology logos orbiting the home-page hero (`public/tech/*.svg`) come from [devicon](https://github.com/devicons/devicon) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). Each mark belongs to its owner and only indicates technologies used across the disciplines. A few very dark marks are recoloured for the dark background. `src/data/techLogos.ts` lists the library (56 logos); the hero shows 46 on desktop, 28 on tablet and 10 on mobile. Requested tools with no mark in either library (for example Power BI, Tableau, Excel, SolidWorks, Altium, dbt, ETABS, Proteus) are not shown.
