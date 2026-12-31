@@ -49,8 +49,8 @@ export function Callout({
   const style = calloutStyles[tone];
   const Icon = style.Icon;
   return (
-    <div className={cn("flex items-start gap-3 rounded-xl border p-4 text-sm leading-relaxed text-slate-300", style.border)}>
-      <Icon aria-hidden="true" className={cn("mt-0.5 h-4 w-4 shrink-0", style.icon)} />
+    <div className={cn("flex items-start gap-3 rounded-xl border p-4 text-base leading-relaxed text-slate-300 sm:p-5", style.border)}>
+      <Icon aria-hidden="true" className={cn("mt-[5px] h-4 w-4 shrink-0", style.icon)} />
       <div>
         {title ? <p className="mb-1 font-semibold text-slate-100">{title}</p> : null}
         {children}
@@ -74,8 +74,8 @@ export function DocsPager({ path }: { path: string }) {
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-faint transition-transform group-hover:-translate-x-0.5" />
           <span>
-            <span className="block text-[11px] uppercase tracking-[0.12em] text-faint">Previous</span>
-            <span className="block text-sm font-medium text-slate-100">{prev.label}</span>
+            <span className="block text-xs uppercase tracking-[0.12em] text-faint">Previous</span>
+            <span className="block text-base font-medium text-slate-100">{prev.label}</span>
           </span>
         </Link>
       ) : (
@@ -87,8 +87,8 @@ export function DocsPager({ path }: { path: string }) {
           className="panel group flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-line-strong"
         >
           <span>
-            <span className="block text-[11px] uppercase tracking-[0.12em] text-faint">Next</span>
-            <span className="block text-sm font-medium text-slate-100">{next.label}</span>
+            <span className="block text-xs uppercase tracking-[0.12em] text-faint">Next</span>
+            <span className="block text-base font-medium text-slate-100">{next.label}</span>
           </span>
           <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
         </Link>

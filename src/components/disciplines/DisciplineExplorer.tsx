@@ -21,7 +21,7 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
         <h3 className="text-base font-semibold tracking-tight text-white">{discipline.name}</h3>
         <span
           className={cn(
-            "shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em]",
+            "shrink-0 rounded-md border px-2 py-0.5 text-xs font-medium uppercase tracking-[0.06em]",
             discipline.edition === "full" ? "border-brand/40 bg-brand/15 text-indigo-200" : "border-line text-faint",
           )}
         >
@@ -29,17 +29,17 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
         </span>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-muted">{discipline.summary}</p>
-      <dl className="mt-4 grid gap-2.5 text-xs">
+      <dl className="mt-4 grid gap-3">
         <div>
-          <dt className="font-semibold uppercase tracking-[0.12em] text-faint">Key skills</dt>
-          <dd className="mt-1 text-slate-300">{discipline.skills.join(" · ")}</dd>
+          <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-faint">Key skills</dt>
+          <dd className="mt-1 text-sm leading-normal text-slate-300">{discipline.skills.join(" · ")}</dd>
         </div>
         <div>
-          <dt className="font-semibold uppercase tracking-[0.12em] text-faint">Typical roles</dt>
-          <dd className="mt-1 text-slate-300">{discipline.careers.join(" · ")}</dd>
+          <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-faint">Typical roles</dt>
+          <dd className="mt-1 text-sm leading-normal text-slate-300">{discipline.careers.join(" · ")}</dd>
         </div>
       </dl>
-      <p className="mt-auto pt-4 font-mono text-[11px] text-faint">
+      <p className="mt-auto pt-4 font-mono text-[0.875rem] leading-normal text-faint">
         {discipline.modules} modules · {discipline.projects} projects · {difficultyLabel[discipline.difficulty]} for beginners
       </p>
     </article>
@@ -76,10 +76,11 @@ export function DisciplineExplorer({ disciplines, initialQuery = "" }: Disciplin
   return (
     <div>
       <div className="rounded-xl border border-line bg-white/[0.02] p-4 sm:p-5">
+        {/* Visible label: the placeholder can be cut off on narrow phones, the label never is. */}
+        <label htmlFor="discipline-search" className="mb-2 block text-sm font-medium text-slate-200">
+          Search disciplines, skills, languages or roles
+        </label>
         <div className="relative w-full lg:max-w-md">
-          <label htmlFor="discipline-search" className="sr-only">
-            Search disciplines, skills, languages or roles
-          </label>
           <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
           <input
             id="discipline-search"
@@ -88,7 +89,7 @@ export function DisciplineExplorer({ disciplines, initialQuery = "" }: Disciplin
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search a field, skill, language or role…"
             autoComplete="off"
-            className="h-11 w-full rounded-xl border border-line bg-night/60 pl-10 pr-10 text-sm text-ink placeholder:text-faint focus:border-brand/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/60"
+            className="h-12 w-full rounded-xl border border-slate-400/60 bg-night/60 pl-10 pr-10 text-base text-ink placeholder:text-[0.9375rem] placeholder:text-faint focus:border-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
           />
           {query ? (
             <button
@@ -112,10 +113,10 @@ export function DisciplineExplorer({ disciplines, initialQuery = "" }: Disciplin
                 aria-pressed={active}
                 onClick={() => setGroup(item)}
                 className={cn(
-                  "rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+                  "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "border-brand/50 bg-brand/20 text-white"
-                    : "border-line bg-white/[0.02] text-muted hover:border-line-strong hover:text-white",
+                    ? "border-indigo-300 bg-brand/30 text-white"
+                    : "border-slate-400/60 bg-white/[0.02] text-slate-300 hover:border-slate-300 hover:text-white",
                 )}
               >
                 {item}
@@ -124,7 +125,7 @@ export function DisciplineExplorer({ disciplines, initialQuery = "" }: Disciplin
           })}
         </div>
 
-        <p role="status" aria-live="polite" className="mt-4 text-xs text-faint">
+        <p role="status" aria-live="polite" className="mt-4 text-sm text-faint">
           Showing {filtered.length} of {disciplines.length} disciplines
           {group !== "All" ? ` in ${group}` : ""}
           {normalized ? ` matching “${query.trim()}”` : ""}.
@@ -164,7 +165,7 @@ export function DisciplineExplorer({ disciplines, initialQuery = "" }: Disciplin
           </button>
         </div>
       )}
-      <p className="mt-10 text-xs text-faint">
+      <p className="mt-10 text-sm text-faint">
         Facts come from the app&apos;s field catalogue.{" "}
         <Link href="/learning-content" className="text-brand-soft underline underline-offset-4 hover:text-indigo-200">
           What “Full depth” and “Compact” mean

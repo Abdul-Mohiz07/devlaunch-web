@@ -44,7 +44,7 @@ export default async function DisciplinesPage({ searchParams }: DisciplinesPageP
         <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white/[0.02] p-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-base font-semibold text-white">Not sure how to pick?</h2>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1 text-base leading-relaxed text-muted">
               The Getting Started guide walks through choosing a discipline and reading your first recommendations.
             </p>
           </div>

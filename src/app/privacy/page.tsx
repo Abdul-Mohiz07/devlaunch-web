@@ -161,8 +161,8 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <div className="flex items-start gap-3 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 text-sm leading-relaxed text-amber-50/90" role="note">
-            <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber" />
+          <div className="flex items-start gap-3 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 text-base leading-relaxed text-amber-50/90" role="note">
+            <AlertTriangle aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-amber" />
             <div>
               <p className="font-semibold text-amber-100">Open items to confirm before launch</p>
               <p className="mt-1.5">

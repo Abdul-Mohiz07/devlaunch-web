@@ -33,7 +33,7 @@ function MetaRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1 border-b border-line/70 py-3 last:border-b-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
       <dt className="shrink-0 text-xs uppercase tracking-[0.12em] text-faint">{label}</dt>
-      <dd className="min-w-0 text-sm text-slate-200 sm:text-right">{children}</dd>
+      <dd className="min-w-0 text-base text-slate-200 sm:text-right">{children}</dd>
     </div>
   );
 }
@@ -53,11 +53,11 @@ function InstallerCta({
   if (!installer) {
     return (
       <div>
-        <button type="button" className="btn btn-disabled h-13 w-full px-6 text-[0.95rem] sm:w-auto" disabled>
+        <button type="button" className="btn btn-disabled h-13 w-full px-6 text-base sm:w-auto" disabled>
           <Download aria-hidden="true" className="h-[18px] w-[18px]" />
           No installer asset in this release
         </button>
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-3 text-sm text-muted">
           Release v{release.version} is published without a Windows installer file. Check the release page for details.
         </p>
       </div>
@@ -69,28 +69,28 @@ function InstallerCta({
       <a
         href={installer.url}
         onClick={onDownload}
-        className="btn btn-primary h-13 w-full px-7 text-[0.98rem] sm:w-auto"
+        className="btn btn-primary h-13 w-full px-7 text-base sm:w-auto"
       >
         <Download aria-hidden="true" className="h-[18px] w-[18px]" />
         {isStable ? `Download DevLaunch v${release.version}` : `Download release candidate v${release.version}`}
       </a>
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-3 text-base text-muted">
         Windows 10/11 · 64-bit · {installer.sizeLabel}
       </p>
 
       <div role="status" aria-live="polite">
         {downloadState === "started" ? (
-          <div className="mt-4 flex flex-col gap-2 rounded-xl border border-mint/25 bg-mint/[0.07] p-3.5 text-sm text-slate-200 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-2 rounded-xl border border-mint/25 bg-mint/[0.07] p-3.5 text-base text-slate-200 sm:flex-row sm:items-center sm:justify-between">
             <span className="flex items-start gap-2">
-              <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+              <CheckCircle2 aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-mint" />
               <span>
                 Your download should start now. Check your browser downloads for{" "}
-                <span className="font-mono text-xs text-white">{installer.name}</span>.
+                <span className="font-mono text-sm text-white">{installer.name}</span>.
               </span>
             </span>
             <a
               href={installer.url}
-              className="shrink-0 text-xs font-medium text-brand-soft underline underline-offset-4 hover:text-indigo-200"
+              className="shrink-0 text-sm font-medium text-brand-soft underline underline-offset-4 hover:text-indigo-200"
             >
               Direct link
             </a>
@@ -138,13 +138,13 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
         <h2 className="mt-5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           The first public installer is not released yet.
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
           This website is not connected to a release feed, so there is no installer link to show. No download
           link appears until a real installer exists.
         </p>
         {feed.reason === "invalid" ? (
-          <p className="mt-4 flex items-start gap-2 text-xs text-amber-200/90">
-            <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <p className="mt-4 flex items-start gap-2 text-sm text-amber-200">
+            <Info aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0" />
             The release repository setting on this deployment is not valid. It must use the form OWNER/REPOSITORY.
           </p>
         ) : null}
@@ -175,7 +175,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
           </span>
           <div>
             <h2 className="text-xl font-semibold text-ink">Could not load release information</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
               {retryMessage ?? feed.message} No release details are shown when the release service cannot be
               reached, because this website never shows guessed version or download data.
             </p>
@@ -234,7 +234,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
               {isStable ? `DevLaunch v${featured.version}` : `DevLaunch v${featured.version} release candidate`}
             </h2>
             {!isStable ? (
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-amber-100/90">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-amber-100">
                 This is a pre-release build. It may contain bugs and it is not the final stable release.
               </p>
             ) : null}
@@ -252,7 +252,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
               <MetaRow label="Released">{formatDate(featured.publishedAt)}</MetaRow>
               <MetaRow label="Installer">
                 {featured.installer ? (
-                  <span className="font-mono text-xs">{featured.installer.name}</span>
+                  <span className="font-mono text-sm">{featured.installer.name}</span>
                 ) : (
                   "Not included in this release"
                 )}
@@ -266,7 +266,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
               <MetaRow label="SHA-256">
                 {featured.installer?.sha256 ? (
                   <span className="flex flex-wrap items-center justify-end gap-2">
-                    <code className="break-all font-mono text-[11px] text-slate-200">{featured.installer.sha256}</code>
+                    <code className="break-all font-mono text-xs text-slate-200">{featured.installer.sha256}</code>
                     <CopyButton value={featured.installer.sha256} subject="SHA-256 checksum" />
                   </span>
                 ) : (
@@ -275,8 +275,8 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
               </MetaRow>
             </dl>
 
-            <p className="mt-4 flex items-start gap-2 text-xs text-faint">
-              <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-faint">
+              <Info aria-hidden="true" className="mt-[5px] h-3.5 w-3.5 shrink-0" />
               {signingLabel(signing)} A SHA-256 checksum confirms the file matches the published hash; only a
               digital signature confirms the publisher.{" "}
               <Link href="/security" className="text-brand-soft underline underline-offset-4 hover:text-indigo-200">
@@ -289,7 +289,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
                 href={featured.htmlUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand-soft hover:text-indigo-200"
+                className="mt-5 inline-flex items-center gap-1.5 text-base font-medium text-brand-soft hover:text-indigo-200"
               >
                 View this release on GitHub
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -301,7 +301,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
             <h2 className="mt-5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
               The first public installer is not released yet.
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
               The Windows installer is still being validated on real Windows machines, so no installer is
               published. Test builds are never offered here. This page reads the public GitHub Releases of the
               DevLaunch repository: when a stable release with a Windows installer is published, the download
@@ -311,7 +311,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
                 : ""}
             </p>
             <div className="mt-6">
-              <button type="button" className="btn btn-disabled h-13 w-full px-7 text-[0.95rem] sm:w-auto" disabled>
+              <button type="button" className="btn btn-disabled h-13 w-full px-7 text-base sm:w-auto" disabled>
                 <Download aria-hidden="true" className="h-[18px] w-[18px]" />
                 Installer not yet released
               </button>
@@ -336,7 +336,7 @@ export function DownloadPanel({ initialFeed, signing }: DownloadPanelProps) {
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </a>
             </div>
-            <p className="mt-4 text-xs text-faint">
+            <p className="mt-4 text-sm leading-relaxed text-faint">
               On GitHub, choose Watch, then Custom, then Releases to be notified when the installer is published.
               {latestStable ? "" : " This page never labels a release candidate as stable."}
             </p>

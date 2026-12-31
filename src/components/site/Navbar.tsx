@@ -67,7 +67,7 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative block rounded-lg px-3 py-2 text-[0.86rem] font-medium transition-colors duration-200",
+                    "relative block whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.875rem] font-medium transition-colors duration-200 xl:px-3 xl:text-[0.9375rem]",
                     active ? "text-white" : "text-muted hover:text-ink",
                   )}
                 >
@@ -93,7 +93,8 @@ export function Navbar() {
           >
             <Download aria-hidden="true" className="h-4 w-4" />
             <span>
-              Download<span className="hidden sm:inline"> DevLaunch</span>
+              {/* "DevLaunch" is dropped only where space is tight: phones, and 1024-1279px where all six links show. */}
+              Download<span className="hidden sm:inline lg:hidden xl:inline"> DevLaunch</span>
             </span>
           </Link>
 
@@ -135,7 +136,7 @@ export function Navbar() {
                       onClick={() => setOpen(false)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center justify-between rounded-xl px-4 py-3 text-[0.95rem] font-medium transition-colors",
+                        "flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
                         active
                           ? "border border-white/10 bg-white/[0.07] text-white"
                           : "border border-transparent text-slate-300 hover:bg-white/[0.04] hover:text-white",
@@ -152,7 +153,7 @@ export function Navbar() {
               <Link
                 href="/download"
                 onClick={() => setOpen(false)}
-                className="btn btn-primary h-11 w-full text-sm"
+                className="btn btn-primary h-12 w-full text-base"
               >
                 <Download aria-hidden="true" className="h-4 w-4" />
                 Download for Windows

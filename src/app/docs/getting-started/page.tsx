@@ -138,7 +138,7 @@ export default function GettingStartedPage() {
       </div>
 
       <div className="not-prose mt-8">
-        <Link href="/disciplines" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-soft hover:text-indigo-200">
+        <Link href="/disciplines" className="inline-flex items-center gap-1.5 text-base font-medium text-brand-soft hover:text-indigo-200">
           Browse disciplines
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>

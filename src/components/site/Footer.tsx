@@ -22,12 +22,12 @@ export function Footer() {
             <p className="chip mt-5">Windows 10/11 · 64-bit</p>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <li>
-                <a href={repoLinks.desktop} target="_blank" rel="noopener noreferrer" className="text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-white">
+                <a href={repoLinks.desktop} target="_blank" rel="noopener noreferrer" className="text-slate-300 underline decoration-slate-500 underline-offset-4 hover:text-white">
                   GitHub: desktop app
                 </a>
               </li>
               <li>
-                <a href={repoLinks.website} target="_blank" rel="noopener noreferrer" className="text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-white">
+                <a href={repoLinks.website} target="_blank" rel="noopener noreferrer" className="text-slate-300 underline decoration-slate-500 underline-offset-4 hover:text-white">
                   GitHub: this website
                 </a>
               </li>
@@ -36,13 +36,13 @@ export function Footer() {
 
           {footerNav.map((group) => (
             <nav key={group.title} aria-label={group.title}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-faint">{group.title}</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">{group.title}</h2>
               <ul className="mt-4 grid gap-2.5">
                 {group.items.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-slate-300 transition-colors hover:text-white"
+                      className="inline-block py-0.5 text-sm text-slate-300 transition-colors hover:text-white"
                     >
                       {item.label}
                     </Link>
@@ -53,7 +53,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} DevLaunch</p>
           <p>Discover. Install. Learn. Build.</p>
         </div>

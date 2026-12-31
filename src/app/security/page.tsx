@@ -87,7 +87,12 @@ export default function SecurityPage() {
               page shows the checksum from the GitHub Release asset, and the{" "}
               <Link href="/download">download page</Link> explains how to verify it with Windows PowerShell:
             </p>
-            <pre className="mt-3 max-w-full overflow-x-auto rounded-xl border border-line bg-night/70 px-4 py-3 font-mono text-[12.5px] text-sky-100">
+            <pre
+              tabIndex={0}
+              role="region"
+              aria-label="PowerShell command to check the installer hash"
+              className="mt-3 max-w-full overflow-x-auto rounded-xl border border-line bg-night/70 px-4 py-3 font-mono text-[0.875rem] leading-relaxed text-sky-100"
+            >
               <code>Get-FileHash .\DevLaunch-Setup-&lt;version&gt;.exe -Algorithm SHA256</code>
             </pre>
             <p>
@@ -95,11 +100,11 @@ export default function SecurityPage() {
               Only a valid digital signature confirms who published the installer. A checksum alone cannot prove
               who created a file.
             </p>
-            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-line bg-white/[0.02] p-4 text-sm text-muted">
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-line bg-white/[0.02] p-4 text-base leading-relaxed text-muted">
               {signing === "signed" ? (
-                <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                <Check aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-mint" />
               ) : (
-                <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sky" />
+                <ShieldCheck aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-sky" />
               )}
               <p>
                 Windows SmartScreen may show a warning for unsigned or newly published installers. Continue only if
@@ -171,8 +176,8 @@ export default function SecurityPage() {
             )}
           </Section>
 
-          <div className="flex items-start gap-3 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 text-sm leading-relaxed text-amber-50/90" role="note">
-            <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber" />
+          <div className="flex items-start gap-3 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 text-base leading-relaxed text-amber-50/90" role="note">
+            <AlertTriangle aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-amber" />
             <div>
               <p className="font-semibold text-amber-100">Open items to confirm before launch</p>
               <ul className="mt-2 list-disc space-y-1 pl-5">

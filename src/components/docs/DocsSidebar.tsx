@@ -30,10 +30,10 @@ export function DocsSidebar({ mobile = false }: DocsSidebarProps) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "block whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+                    "block whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "border-brand/50 bg-brand/20 text-white"
-                      : "border-line bg-white/[0.02] text-muted hover:text-white",
+                      ? "border-indigo-300 bg-brand/30 text-white"
+                      : "border-slate-400/60 bg-white/[0.02] text-slate-300 hover:text-white",
                   )}
                 >
                   {item.label}
@@ -71,11 +71,11 @@ export function DocsSidebar({ mobile = false }: DocsSidebarProps) {
         })}
       </ul>
       <div className="mt-6 rounded-xl border border-line bg-white/[0.02] p-3.5">
-        <p className="text-xs font-medium text-slate-200">Looking for the app?</p>
-        <p className="mt-1 text-xs leading-relaxed text-faint">Check the current release status and requirements.</p>
+        <p className="text-sm font-medium text-slate-200">Looking for the app?</p>
+        <p className="mt-1 text-sm leading-relaxed text-faint">Check the current release status and requirements.</p>
         <Link
           href="/download"
-          className="mt-2.5 inline-flex text-xs font-medium text-brand-soft hover:text-indigo-200"
+          className="mt-2.5 inline-flex text-sm font-medium text-brand-soft hover:text-indigo-200"
         >
           Go to download →
         </Link>

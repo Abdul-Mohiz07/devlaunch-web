@@ -28,7 +28,7 @@ export default function HowItWorksPage() {
             description="DevLaunch turns a confusing start in tech into four clear stages. Each stage builds on the last, and each one is supported by the desktop app."
             gradientFrom={3}
           />
-          <p className="mt-6 text-center text-xs text-faint">
+          <p className="mt-6 text-center text-sm text-faint">
             Visuals labelled as real screenshots are from the DevLaunch desktop app. Other visuals are illustrative previews.
           </p>
         </div>
@@ -46,7 +46,7 @@ export default function HowItWorksPage() {
               <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                 Start with one discipline. Build from there.
               </h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+              <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[1.0625rem]">
                 Explore the fields DevLaunch supports, then check the download page for the current release status.
               </p>
               <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">

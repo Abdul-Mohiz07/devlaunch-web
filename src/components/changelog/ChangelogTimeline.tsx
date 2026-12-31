@@ -63,16 +63,16 @@ export function ChangelogTimeline({ entries }: { entries: TimelineEntry[] }) {
                   {!entry.verified ? (
                     <span className="chip border-line text-faint">Baseline record</span>
                   ) : null}
-                  <span className="ml-auto text-xs text-faint">{entry.dateLabel}</span>
+                  <span className="ml-auto text-sm text-faint">{entry.dateLabel}</span>
                 </div>
 
-                <p className="mt-2 text-sm font-medium text-slate-200">{entry.title}</p>
+                <p className="mt-2 text-base font-medium text-slate-200">{entry.title}</p>
 
                 {entry.notes.length > 0 ? (
                   <ul className="mt-3 grid gap-1.5">
                     {entry.notes.map((note, noteIndex) => (
-                      <li key={noteIndex} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
-                        <span aria-hidden="true" className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-brand-soft" />
+                      <li key={noteIndex} className="flex items-start gap-2.5 text-base leading-relaxed text-muted">
+                        <span aria-hidden="true" className="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-brand-soft" />
                         <span>{cleanMarkdown(note)}</span>
                       </li>
                     ))}
@@ -81,7 +81,7 @@ export function ChangelogTimeline({ entries }: { entries: TimelineEntry[] }) {
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                   {entry.installer ? (
-                    <span className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-line bg-night/50 px-2.5 py-1.5 font-mono text-[11px] text-slate-300">
+                    <span className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-line bg-night/50 px-2.5 py-1.5 font-mono text-xs text-slate-300">
                       {entry.installer.name}
                       <span className="text-faint">· {entry.installer.sizeLabel}</span>
                     </span>
@@ -91,7 +91,7 @@ export function ChangelogTimeline({ entries }: { entries: TimelineEntry[] }) {
                       href={entry.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-brand-soft hover:text-indigo-200"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-brand-soft hover:text-indigo-200"
                     >
                       Release page
                       <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />

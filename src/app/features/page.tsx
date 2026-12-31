@@ -29,7 +29,7 @@ export default function FeaturesPage() {
             description="Discovery, setup, learning and building in one place. Everything on this page exists in the app today, and each limit is stated where it applies."
             gradientFrom={5}
           />
-          <p className="mt-6 text-center text-xs text-faint">
+          <p className="mt-6 text-center text-sm text-faint">
             All screenshots are real, taken from the DevLaunch 1.1.0 development build.
           </p>
         </div>
@@ -48,7 +48,7 @@ export default function FeaturesPage() {
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink">
                   Fourteen sections in one workspace.
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
                   Besides the twelve features above, the app has {otherSections.join(", ")}. Together they make up the 14 sections of the desktop app.
                 </p>
               </div>

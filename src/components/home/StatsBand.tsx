@@ -25,15 +25,15 @@ export function StatsBand() {
             <dd className="order-1 font-mono text-4xl font-semibold tracking-tight text-ink sm:text-[2.75rem]">
               <Counter value={stat.value} />
             </dd>
-            <dt className="order-2 mt-2 text-sm font-medium text-slate-200">{stat.label}</dt>
-            <dd className="order-3 mt-1 text-xs leading-relaxed text-faint">{stat.detail}</dd>
+            <dt className="order-2 mt-2 text-base font-medium text-slate-200">{stat.label}</dt>
+            <dd className="order-3 mt-1 text-sm leading-relaxed text-faint">{stat.detail}</dd>
           </div>
         ))}
       </dl>
 
       <div className="mt-6 grid gap-6 rounded-2xl border border-line bg-white/[0.015] p-6 text-sm leading-relaxed text-muted lg:grid-cols-3">
         <div>
-          <h3 className="text-sm font-semibold text-white">Two editions, stated plainly</h3>
+          <h3 className="text-base font-semibold text-white">Two editions, stated plainly</h3>
           <p className="mt-2">
             {learningStats.fullEditionDisciplines} disciplines have the full-depth edition ({learningStats.fullEditionModules} modules):
             Data Science, DevOps, Networking and Web Development. The other {learningStats.compactEditionDisciplines} are a shorter compact
@@ -41,14 +41,14 @@ export function StatsBand() {
           </p>
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-white">Written, not yet reviewed</h3>
+          <h3 className="text-base font-semibold text-white">Written, not yet reviewed</h3>
           <p className="mt-2">
             All 45 paths are written and built into the app. Review by professional instructors and trials with real learners are
             still to come, and engineering paths are waiting for subject-expert review.
           </p>
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-white">What the link check covers</h3>
+          <h3 className="text-base font-semibold text-white">What the link check covers</h3>
           <p className="mt-2">
             A separate audit covers {linkAudit.unique} addresses: {linkAudit.openedAndRead} opened and read, {linkAudit.redirectedAndRead} redirected
             to a page that was opened and read, {linkAudit.unverified} not yet verified and {linkAudit.replaced} replaced after it broke.{" "}

@@ -6,13 +6,32 @@
 }
 
 @theme {
+  /*
+   * Type scale (readability pass). Tailwind's text-xs / text-sm / text-base / text-lg
+   * resolve to these values everywhere, so the whole site moves together.
+   *   xs   13px / 1.5  labels, captions, meta (nothing essential is smaller)
+   *   sm   15px / 1.6  secondary text, UI controls, card copy
+   *   base 16px / 1.65 body copy
+   *   lg   18px / 1.6  lead paragraphs
+   */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+
   --color-night: #080b14;
   --color-night-2: #0b1020;
   --color-surface: #151d2e;
   --color-surface-2: #1b253b;
   --color-ink: #f8fafc;
-  --color-muted: #94a3b8;
-  --color-faint: #8391a7;
+  /* Secondary text colours, lifted slightly for comfortable reading on the dark background:
+     muted 8.8:1 and faint 6.9:1 on --color-night (were 7.7:1 and 6.2:1). */
+  --color-muted: #a1aec2;
+  --color-faint: #8c9ab0;
   --color-line: #94a3b824;
   --color-line-strong: #94a3b845;
   --color-brand: #6366f1;
@@ -53,7 +72,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #818cf8;
+    outline: 2px solid #a5b4fc;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -123,8 +142,9 @@
 
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #818cf8;
   }
@@ -230,9 +250,10 @@
     transform: translateY(1px) scale(0.985);
   }
 
+  /* White label on this gradient is 5.3:1 at the lightest stop (was 4.0:1 on #6d70f5). */
   .btn-primary {
     color: #ffffff;
-    background: linear-gradient(180deg, #6d70f5 0%, #5b5ef0 55%, #4f46e5 100%);
+    background: linear-gradient(180deg, #5558ea 0%, #4f4ee4 55%, #4338ca 100%);
     border: 1px solid rgba(165, 180, 252, 0.45);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.18) inset,
@@ -246,17 +267,18 @@
       0 0 0 1px rgba(129, 140, 248, 0.55);
   }
 
+  /* Border at 0.58 alpha gives a 3.2:1 boundary against the page (was 1.5:1). */
   .btn-secondary {
     color: #e2e8f0;
     background: rgba(21, 29, 46, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    border: 1px solid rgba(148, 163, 184, 0.58);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
 
   .btn-secondary:hover {
     background: rgba(27, 37, 59, 0.9);
-    border-color: rgba(148, 163, 184, 0.42);
+    border-color: rgba(148, 163, 184, 0.75);
     color: #ffffff;
   }
 
@@ -284,20 +306,28 @@
     border-radius: 999px;
     border: 1px solid rgba(148, 163, 184, 0.16);
     background: rgba(21, 29, 46, 0.55);
-    padding: 0.25rem 0.65rem;
-    font-size: 0.74rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
     color: #cbd5e1;
     white-space: nowrap;
   }
 
+  /* Long-form reading text (docs, privacy, security): 17px / 1.7, about 70 characters a line. */
   .prose-doc {
     color: #cbd5e1;
-    font-size: 1rem;
-    line-height: 1.75;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .prose-doc > p,
+  .prose-doc > ul,
+  .prose-doc > ol {
+    max-width: 70ch;
   }
 
   .prose-doc p + p {
-    margin-top: 0.9rem;
+    margin-top: 1rem;
   }
 
   .prose-doc a {
@@ -344,10 +374,10 @@
     z-index: 100;
     transform: translateY(-200%);
     border-radius: 0.75rem;
-    background: #6366f1;
+    background: #4f46e5;
     color: #ffffff;
     padding: 0.6rem 1rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     transition: transform 0.2s ease;
   }

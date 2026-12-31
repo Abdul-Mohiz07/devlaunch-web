@@ -29,7 +29,7 @@ export function Shot({ name, sizes = "(min-width: 1024px) 640px, 100vw", priorit
         />
       </div>
       {caption ? (
-        <figcaption className="mt-2.5 text-xs text-faint">
+        <figcaption className="mt-2.5 text-xs leading-relaxed text-faint">
           <span className="font-medium text-muted">{shot.label}.</span> Real screenshot from the DevLaunch 1.1.0
           development build.
         </figcaption>

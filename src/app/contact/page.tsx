@@ -93,7 +93,7 @@ export default function ContactPage() {
                       </span>
                       <div>
                         <h2 className="text-base font-semibold text-white">{title}</h2>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>
+                        <p className="mt-1.5 text-base leading-relaxed text-muted">{description}</p>
                       </div>
                     </div>
                     <div className="mt-auto flex flex-wrap gap-2 pt-5">
@@ -120,9 +120,9 @@ export default function ContactPage() {
               })}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-line bg-white/[0.02] p-5 text-xs leading-relaxed text-muted">
+            <div className="mt-6 rounded-2xl border border-line bg-white/[0.02] p-5 text-sm leading-relaxed text-muted">
               <p className="flex items-start gap-2">
-                <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sky" />
+                <Info aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-sky" />
                 <span>
                   This page has no contact form, so nothing is submitted to or stored by this website.
                   {email ? (
@@ -147,7 +147,7 @@ export default function ContactPage() {
               <h2 className="mt-4 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                 A direct contact channel is not available yet.
               </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
                 No contact form is shown here because it would not send anywhere. The DevLaunch team has not
                 configured a public email address or issue tracker for this website yet. When a channel is
                 configured, it appears on this page.
@@ -160,13 +160,13 @@ export default function ContactPage() {
                       <Icon aria-hidden="true" className="h-4 w-4 text-brand-soft" />
                       {title}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-faint">{description}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-faint">{description}</p>
                   </div>
                 ))}
               </div>
 
               <div className="mt-7 border-t border-line pt-5">
-                <p className="text-sm font-medium text-slate-200">While you wait, these guides may help:</p>
+                <p className="text-base font-medium text-slate-200">While you wait, these guides may help:</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Link href="/docs/troubleshooting" className="btn btn-secondary h-10 px-4 text-sm">
                     Troubleshooting guide

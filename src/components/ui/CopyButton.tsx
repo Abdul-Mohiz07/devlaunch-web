@@ -54,15 +54,14 @@ export function CopyButton({ value, label = "Copy", className, subject = "text" 
   };
 
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex shrink-0 items-center gap-2">
       <button
         type="button"
         onClick={copy}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/70 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-white",
+          "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-400/45 bg-surface/70 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-white",
           className,
         )}
-        aria-label={`Copy ${subject} to clipboard`}
       >
         {status === "copied" ? (
           <Check aria-hidden="true" className="h-3.5 w-3.5 text-mint" />
@@ -72,6 +71,8 @@ export function CopyButton({ value, label = "Copy", className, subject = "text" 
           <Copy aria-hidden="true" className="h-3.5 w-3.5" />
         )}
         <span>{status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : label}</span>
+        {/* The accessible name starts with the visible label (WCAG 2.5.3) and adds what is copied. */}
+        <span className="sr-only">{status === "idle" ? ` ${subject} to clipboard` : ""}</span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {status === "copied" ? `${subject} copied to clipboard` : status === "failed" ? `Could not copy ${subject}` : ""}

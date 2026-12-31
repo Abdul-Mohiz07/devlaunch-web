@@ -25,19 +25,19 @@ export function FeaturesShowcase() {
                   <span className="font-mono text-xs text-faint">{String(index + 1).padStart(2, "0")}</span>
                 </div>
                 <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white">{feature.title}</h2>
-                <p className="mt-1.5 text-sm font-medium text-brand-soft">{feature.short}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{feature.description}</p>
+                <p className="mt-1.5 text-base font-medium text-brand-soft">{feature.short}</p>
+                <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-muted">{feature.description}</p>
                 <ul className="mt-4 grid gap-2">
                   {feature.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-sm text-slate-300">
-                      <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" />
+                    <li key={point} className="flex items-start gap-2.5 text-base leading-relaxed text-slate-300">
+                      <Check aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-brand-soft" />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
                 {feature.note ? (
-                  <p className="mt-4 flex items-start gap-2 rounded-lg border border-line bg-white/[0.02] px-3.5 py-2.5 text-xs leading-relaxed text-muted">
-                    <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky" />
+                  <p className="mt-4 flex items-start gap-2 rounded-lg border border-line bg-white/[0.02] px-3.5 py-2.5 text-sm leading-relaxed text-muted">
+                    <Info aria-hidden="true" className="mt-[5px] h-3.5 w-3.5 shrink-0 text-sky" />
                     {feature.note}
                   </p>
                 ) : null}

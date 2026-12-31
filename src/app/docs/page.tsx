@@ -37,7 +37,7 @@ export default function DocsIndexPage() {
             href={guide.href}
             className="panel group flex h-full flex-col p-5 transition-colors duration-300 hover:border-brand/35 hover:bg-brand/[0.04]"
           >
-            <span className="font-mono text-[11px] text-faint">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-xs text-faint">{String(index + 1).padStart(2, "0")}</span>
             <span className="mt-2 flex items-center justify-between gap-2 text-base font-semibold text-white">
               {guide.label}
               <ArrowRight

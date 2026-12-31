@@ -33,7 +33,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[0.95rem] font-medium text-slate-100 transition-colors hover:text-white sm:px-6 sm:py-5"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-medium text-slate-100 [text-wrap:pretty] sm:text-[1.0625rem] transition-colors hover:text-white sm:px-6 sm:py-5"
               >
                 <span>{item.q}</span>
                 <span
@@ -60,7 +60,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   transition={{ duration: reduce ? 0.01 : 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-muted sm:px-6 sm:pb-6">{item.a}</p>
+                  <p className="max-w-[70ch] px-5 pb-5 text-base leading-relaxed text-muted sm:px-6 sm:pb-6">{item.a}</p>
                 </motion.div>
               ) : null}
             </AnimatePresence>

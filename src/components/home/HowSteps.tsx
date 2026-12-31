@@ -18,9 +18,9 @@ export function HowSteps() {
             <li key={step.title} className="flex gap-5 border-t border-line py-6">
               <span className="font-mono text-2xl font-semibold text-brand-soft/80">{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="text-base font-semibold text-white">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
-                <p className="mt-2 text-xs text-faint">In the app: {step.where}</p>
+                <h3 className="text-lg font-semibold text-white">{step.title}</h3>
+                <p className="mt-1 text-base leading-relaxed text-muted">{step.text}</p>
+                <p className="mt-2 text-sm text-faint">In the app: {step.where}</p>
               </div>
             </li>
           ))}

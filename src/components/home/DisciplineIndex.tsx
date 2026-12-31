@@ -22,7 +22,7 @@ export function DisciplineIndex() {
             const items = disciplines.filter((discipline) => discipline.group === group);
             return (
               <div key={group}>
-                <h3 className="flex items-baseline justify-between border-b border-line pb-2.5 text-sm font-semibold text-white">
+                <h3 className="flex items-baseline justify-between border-b border-line pb-2.5 text-base font-semibold text-white">
                   {group}
                   <span className="font-mono text-xs font-normal text-faint">{items.length}</span>
                 </h3>
@@ -31,11 +31,11 @@ export function DisciplineIndex() {
                     <li key={discipline.slug}>
                       <Link
                         href={`/disciplines?field=${encodeURIComponent(discipline.name)}`}
-                        className="-mx-2 flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-muted transition-colors hover:bg-white/[0.04] hover:text-white"
+                        className="-mx-2 flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-slate-300 transition-colors hover:bg-white/[0.04] hover:text-white"
                       >
                         {discipline.name}
                         {discipline.edition === "full" ? (
-                          <span className="text-[10px] uppercase tracking-[0.08em] text-indigo-300">Full depth</span>
+                          <span className="shrink-0 text-xs font-medium uppercase tracking-[0.06em] text-indigo-300">Full depth</span>
                         ) : null}
                       </Link>
                     </li>

@@ -164,7 +164,7 @@ export function HeroVisual() {
           </div>
         </div>
       </div>
-      <p className="mx-auto mt-2 max-w-[640px] text-xs text-faint">
+      <p className="mx-auto mt-3 max-w-[640px] text-xs leading-relaxed text-faint">
         <span className="font-medium text-muted">{appScreenshots.overview.label}.</span> Real screenshot from the DevLaunch 1.1.0
         development build. Tool logos belong to their owners and show technologies used across the disciplines; they do not imply endorsement.
       </p>

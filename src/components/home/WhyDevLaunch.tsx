@@ -54,7 +54,7 @@ export function WhyDevLaunch() {
           <ul className="grid gap-x-8 sm:grid-cols-2">
             {reasons.map((reason) => (
               <li key={reason.title} className="border-t border-line py-5">
-                <h3 className="text-sm font-semibold text-white">{reason.title}</h3>
+                <h3 className="text-base font-semibold text-white">{reason.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{reason.text}</p>
               </li>
             ))}

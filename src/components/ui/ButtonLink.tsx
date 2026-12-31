@@ -24,7 +24,7 @@ const variants = {
 const sizes = {
   sm: "h-9 px-3.5 text-sm",
   md: "h-11 px-5 text-sm",
-  lg: "h-12 px-6 text-[0.95rem] sm:h-[3.25rem] sm:px-7 sm:text-base",
+  lg: "h-12 px-6 text-base sm:h-[3.25rem] sm:px-7 sm:text-[1.0625rem]",
 } as const;
 
 /** Shared button link. Uses next/link for internal routes and <a> for external URLs. */

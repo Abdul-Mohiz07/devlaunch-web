@@ -71,8 +71,8 @@ export default async function ChangelogPage() {
 
       <section className="mx-auto max-w-3xl px-5 sm:px-8">
         {feed.status === "error" ? (
-          <div className="mb-8 flex items-start gap-3 rounded-2xl border border-rose/25 bg-rose/[0.06] p-4 text-sm text-slate-200" role="alert">
-            <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-rose" />
+          <div className="mb-8 flex items-start gap-3 rounded-2xl border border-rose/25 bg-rose/[0.06] p-4 text-base leading-relaxed text-slate-200" role="alert">
+            <AlertTriangle aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-rose" />
             <p>
               Live release notes could not be loaded from GitHub: {feed.message} The confirmed baseline history is
               shown below.
@@ -88,15 +88,15 @@ export default async function ChangelogPage() {
               href={`https://github.com/${feed.repository}/releases`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium text-brand-soft hover:text-indigo-200"
+              className="inline-flex items-center gap-1 text-sm font-medium text-brand-soft hover:text-indigo-200"
             >
               Open releases
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </a>
           </div>
         ) : (
-          <div className="mb-8 flex items-start gap-3 rounded-2xl border border-line bg-white/[0.02] p-4 text-sm leading-relaxed text-muted">
-            <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sky" />
+          <div className="mb-8 flex items-start gap-3 rounded-2xl border border-line bg-white/[0.02] p-4 text-base leading-relaxed text-muted">
+            <Info aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-sky" />
             <p>
               No version of DevLaunch has been published as a public release yet, so there are no release notes to read. The entry below describes the version that is in development. When GitHub Releases are published, their notes replace this list automatically.
             </p>
@@ -105,7 +105,7 @@ export default async function ChangelogPage() {
 
         <ChangelogTimeline entries={entries} />
 
-        <p className="mt-8 text-xs leading-relaxed text-faint">
+        <p className="mt-8 text-sm leading-relaxed text-faint">
           Release stages are labelled clearly: a release candidate is never shown as stable. The stable download on
           the download page only points to a release that GitHub marks as a full release.
         </p>

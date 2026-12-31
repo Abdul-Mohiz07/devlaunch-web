@@ -61,7 +61,7 @@ export function Hero() {
             Your technical career journey, all in one place.
           </motion.p>
 
-          <motion.p variants={item} className="mx-auto mt-4 max-w-xl text-[0.98rem] leading-relaxed text-muted lg:mx-0">
+          <motion.p variants={item} className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.0625rem] lg:mx-0">
             Discover your technical career path, prepare your computer, learn the right skills, build real-world projects
             and track your progress, all from one desktop platform for beginners and career changers.
           </motion.p>
@@ -71,22 +71,22 @@ export function Hero() {
             className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
           >
             <Magnetic strength={5}>
-              <Link href="/download" className="btn btn-primary h-12 w-full px-6 text-[0.95rem] sm:w-auto sm:px-7">
+              <Link href="/download" className="btn btn-primary h-12 w-full px-6 text-base sm:w-auto sm:px-7">
                 <Download aria-hidden="true" className="h-[18px] w-[18px]" />
                 Download DevLaunch
               </Link>
             </Magnetic>
-            <Link href="/features" className="btn btn-secondary h-12 w-full px-6 text-[0.95rem] sm:w-auto">
+            <Link href="/features" className="btn btn-secondary h-12 w-full px-6 text-base sm:w-auto">
               Explore Features
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </motion.div>
 
-          <motion.p variants={item} className="mt-5 text-[0.82rem] leading-relaxed text-faint">
+          <motion.p variants={item} className="mt-5 text-sm leading-relaxed text-faint">
             {siteConfig.platformLabel} · 64-bit{freeConfirmed ? " · Free to download" : ""}
-            <span className="mx-2 text-slate-700">|</span>
+            <span aria-hidden="true" className="mx-2 text-slate-500">|</span>
             The first installer is not released yet.{" "}
-            <Link href="/download" className="text-slate-400 underline decoration-slate-600 underline-offset-4 transition-colors hover:text-slate-200">
+            <Link href="/download" className="text-slate-300 underline decoration-slate-500 underline-offset-4 transition-colors hover:text-white">
               See release status
             </Link>
           </motion.p>

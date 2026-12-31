@@ -55,8 +55,8 @@ export function Journey() {
                       isActive ? "bg-brand/10 font-medium text-white" : "text-muted hover:bg-white/[0.03] hover:text-slate-200",
                     )}
                   >
-                    <span className="font-mono text-[10px] text-faint">{stage.number}</span>
-                    <span className="uppercase tracking-[0.14em]">{stage.label}</span>
+                    <span className="font-mono text-xs text-faint">{stage.number}</span>
+                    <span className="uppercase tracking-[0.1em]">{stage.label}</span>
                   </a>
                 </li>
               );
@@ -81,7 +81,7 @@ export function Journey() {
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs text-brand-soft">{stage.number}</span>
                 <span className="h-px w-8 bg-brand/50" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">{stage.label}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">{stage.label}</span>
               </div>
               <h2
                 id={`${stage.key}-title`}
@@ -89,11 +89,11 @@ export function Journey() {
               >
                 {stage.title}
               </h2>
-              <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-muted">{stage.summary}</p>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.0625rem]">{stage.summary}</p>
               <ul className="mt-5 grid gap-2.5">
                 {stage.bullets.map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5 text-sm text-slate-300">
-                    <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" />
+                  <li key={bullet} className="flex items-start gap-2.5 text-base leading-relaxed text-slate-300">
+                    <Check aria-hidden="true" className="mt-[5px] h-4 w-4 shrink-0 text-brand-soft" />
                     <span>{bullet}</span>
                   </li>
                 ))}

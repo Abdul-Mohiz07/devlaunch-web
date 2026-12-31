@@ -135,7 +135,7 @@ export function ProductTour() {
                     : "border-transparent text-muted hover:bg-white/[0.04] hover:text-slate-200",
                 )}
               >
-                <span className="font-mono text-[10px] text-faint">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs text-faint">{String(index + 1).padStart(2, "0")}</span>
                 {item.label}
               </button>
             );
@@ -144,10 +144,10 @@ export function ProductTour() {
 
         <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${stop.id}`} tabIndex={0} className="min-w-0 rounded-xl">
           <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{stop.title}</h3>
-          <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-muted">{stop.body}</p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.0625rem]">{stop.body}</p>
           <Link
             href={`/features#${stop.anchor}`}
-            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-soft hover:text-indigo-200"
+            className="mt-3 inline-flex items-center gap-1 text-base font-medium text-brand-soft hover:text-indigo-200"
           >
             Read more about this feature
             <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
